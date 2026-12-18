@@ -252,7 +252,7 @@ body.ready .console{opacity:1;translate:0 0}
 .vb{width:16px;height:16px;border-radius:50%;background:var(--c);transition:box-shadow .2s}
 .vb.on{box-shadow:0 0 0 2px #05060a,0 0 0 4px var(--c)}
 .sep{width:1px;height:16px;background:var(--line2)}
-.snd{color:var(--text);display:inline-flex;gap:6px;align-items:center}
+.snd{color:var(--text);display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
 .snd .bars{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
 .snd .bars i{width:2px;height:4px;background:var(--cy);border-radius:1px}
 .snd[aria-pressed="true"] .bars i{animation:eq .6s ease-in-out infinite alternate}
@@ -273,6 +273,23 @@ body.has-cur,body.has-cur *{cursor:none!important}
 /* giant wordmark */
 .wordmark{font-weight:700;font-size:clamp(64px,19vw,300px);letter-spacing:-.05em;line-height:.82;text-align:center;padding:30px 0 0;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.13);background:radial-gradient(circle at var(--wx,50%) var(--wy,60%),var(--cy),var(--vi) 16%,transparent 30%);-webkit-background-clip:text;background-clip:text;user-select:none;overflow:hidden;white-space:nowrap}
 .work{transform-style:preserve-3d;will-change:transform}
+
+/* ===== touch layer (phones & tablets) ===== */
+.btn,.socials a,.filters button{position:relative;overflow:hidden}
+.work{position:relative}
+.ripple{position:absolute;width:260px;height:260px;border-radius:50%;pointer-events:none;z-index:5;background:radial-gradient(circle,color-mix(in srgb,var(--cy) 55%,transparent),transparent 62%);transform:translate(-50%,-50%) scale(0);animation:rip .75s ease-out forwards}
+@keyframes rip{to{transform:translate(-50%,-50%) scale(1.2);opacity:0}}
+.work .thumb::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-130%)}
+.work.in .thumb::before{animation:shine 1.5s .35s ease}
+@keyframes shine{to{transform:translateX(130%)}}
+@property --sx{syntax:'<percentage>';inherits:true;initial-value:50%}
+.cell.sweep::before{opacity:1;background:radial-gradient(300px circle at var(--sx) 50%,color-mix(in srgb,var(--cy) 18%,transparent),transparent 45%);animation:sweepx 2.4s ease-in-out forwards}
+@keyframes sweepx{0%{--sx:-30%}100%{--sx:130%}}
+.touch-hint{display:none;margin-top:22px;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;border:1px dashed color-mix(in srgb,var(--cy) 45%,transparent);color:var(--cy);background:color-mix(in srgb,var(--cy) 7%,transparent);animation:hint 2.4s ease-in-out infinite}
+@keyframes hint{50%{opacity:.55}}
+body.touch .touch-hint{display:inline-flex}
+.touch-hint .tap{width:10px;height:10px;border-radius:50%;background:var(--cy);box-shadow:0 0 0 0 var(--cy);animation:tapdot 1.6s infinite}
+@keyframes tapdot{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
 
 /* responsive */
 @media (max-width:1080px){
@@ -355,6 +372,7 @@ body.has-cur,body.has-cur *{cursor:none!important}
         <button class="btn b1" id="showreelBtn">▶ Play showreel</button>
         <a href="#work" class="btn b2">View work</a>
       </div>
+      <button class="touch-hint mono" id="touchHint"><span class="tap"></span><span id="hintTxt">Tap the stars · Tilt your phone</span></button>
     </div>
     <div class="reel-wrap" style="position:relative">
       <div class="reel" id="reel">
@@ -761,11 +779,39 @@ function onProg(){
 }
 addEventListener('scroll', onProg, {passive:true}); addEventListener('resize', onProg); onProg();
 
-/* hero starfield / constellation that reacts to the mouse */
+/* phone tilt (gyroscope): shared by the starfield and the reel */
+let touch = !fine; // also switched on by the first real touch (see initTouch)
+const tilt = {x:0, y:0, live:false};
+function onOrient(e){
+  if(e.gamma == null) return;
+  tilt.live = true;
+  tilt.x = Math.max(-1, Math.min(1, e.gamma/30));
+  tilt.y = Math.max(-1, Math.min(1, (e.beta-50)/30));
+}
+function enableTilt(){
+  const D = window.DeviceOrientationEvent;
+  if(D && typeof D.requestPermission === 'function'){ // iPhone asks once
+    D.requestPermission().then(s => { if(s === 'granted') addEventListener('deviceorientation', onOrient); }).catch(()=>{});
+  } else addEventListener('deviceorientation', onOrient);
+}
+
+/* hero starfield: follows the mouse, or on phones a finger, a slow automatic orbit, taps and tilt */
+let starBurst = () => {};
 (() => {
   const cv = $('#stars'); if(!cv || reduce) return;
   const ctx = cv.getContext('2d'), host = cv.parentElement, DPR = Math.min(devicePixelRatio||1, 2);
-  let W=0, H=0, pts=[], mx=-9999, my=-9999, vis=true;
+  let W=0, H=0, pts=[], mx=-9999, my=-9999, vis=true, lastTouch=0, shocks=[], ox=0, oy=0;
+  starBurst = (x, y) => {
+    for(const p of pts){ const d = Math.hypot(p.x-x, p.y-y) || 1; if(d < 280){ const f = (280-d)/280*7; p.vx += (p.x-x)/d*f; p.vy += (p.y-y)/d*f; } }
+    shocks.push({x, y, r:0});
+  };
+  host.addEventListener('pointerdown', e => {
+    if(e.target.closest('a,button,.reel')) return;
+    const r = cv.getBoundingClientRect(); starBurst(e.clientX-r.left, e.clientY-r.top);
+    blip(330, .18, .05, 'triangle'); navigator.vibrate?.(12);
+  });
+  host.addEventListener('touchmove', e => { const r = cv.getBoundingClientRect(), t = e.touches[0]; mx = t.clientX-r.left; my = t.clientY-r.top; lastTouch = performance.now(); }, {passive:true});
+  host.addEventListener('touchstart', e => { const r = cv.getBoundingClientRect(), t = e.touches[0]; mx = t.clientX-r.left; my = t.clientY-r.top; lastTouch = performance.now(); }, {passive:true});
   function size(){
     W = host.clientWidth; H = host.clientHeight;
     cv.width = W*DPR; cv.height = H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
@@ -778,10 +824,19 @@ addEventListener('scroll', onProg, {passive:true}); addEventListener('resize', o
   new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(cv);
   (function loop(){
     requestAnimationFrame(loop); if(!vis) return;
-    ctx.clearRect(0,0,W,H);
+    const now = performance.now();
+    if(touch && now - lastTouch > 1800){ // no finger: a "ghost" focus drifts on its own
+      const t = now/1000;
+      mx = W*(.55 + Math.cos(t*.45)*.3); my = H*(.42 + Math.sin(t*.7)*.25);
+    }
+    ox += ((tilt.x*28) - ox)*.08; oy += ((tilt.y*28) - oy)*.08;
+    ctx.setTransform(DPR,0,0,DPR,ox*DPR,oy*DPR);
+    ctx.clearRect(-60,-60,W+120,H+120);
     for(const p of pts){
       p.x += p.vx; p.y += p.vy;
-      if(p.x<0||p.x>W) p.vx *= -1; if(p.y<0||p.y>H) p.vy *= -1;
+      const sp = Math.hypot(p.vx, p.vy); if(sp > .4){ p.vx *= .955; p.vy *= .955; }
+      if(p.x<0){p.x=0;p.vx=Math.abs(p.vx)} if(p.x>W){p.x=W;p.vx=-Math.abs(p.vx)}
+      if(p.y<0){p.y=0;p.vy=Math.abs(p.vy)} if(p.y>H){p.y=H;p.vy=-Math.abs(p.vy)}
       const d = Math.hypot(p.x-mx, p.y-my);
       if(d < 150 && d > 0){ p.x += (p.x-mx)/d*.9; p.y += (p.y-my)/d*.9; }
     }
@@ -794,6 +849,9 @@ addEventListener('scroll', onProg, {passive:true}); addEventListener('resize', o
     for(const p of pts){ ctx.globalAlpha = .85; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fill(); }
     if(mx > -999){ ctx.globalAlpha = .9; ctx.beginPath(); ctx.arc(mx,my,2.4,0,7); ctx.fill();
       for(const p of pts){ const d=Math.hypot(p.x-mx,p.y-my); if(d<190){ ctx.globalAlpha=(1-d/190)*.5; ctx.beginPath(); ctx.moveTo(mx,my); ctx.lineTo(p.x,p.y); ctx.stroke(); } } }
+    ctx.lineWidth = 1.5;
+    shocks = shocks.filter(s => (s.r += 7) < 300);
+    for(const s of shocks){ ctx.globalAlpha = (1 - s.r/300)*.8; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.stroke(); }
     ctx.globalAlpha = 1;
   })();
 })();
@@ -856,6 +914,73 @@ if(fine && !reduce){
 /* giant wordmark flashlight */
 const wm = $('#wordmark');
 wm.addEventListener('pointermove', e => { const r = wm.getBoundingClientRect(); wm.style.setProperty('--wx', (e.clientX-r.left)+'px'); wm.style.setProperty('--wy', (e.clientY-r.top)+'px'); });
+
+/* ================= TOUCH LAYER ================= */
+/* light ripple + a tiny vibration wherever a finger (or mouse) presses */
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.btn,.work,.cell,.filters button,.socials a,.pill,.touch-hint');
+  if(!el || reduce) return;
+  const r = el.getBoundingClientRect(), s = document.createElement('span');
+  s.className = 'ripple'; s.style.left = (e.clientX-r.left)+'px'; s.style.top = (e.clientY-r.top)+'px';
+  el.appendChild(s); setTimeout(() => s.remove(), 800);
+  if(e.pointerType === 'touch') navigator.vibrate?.(8);
+});
+
+function initTouch(){
+  if(initTouch.done || reduce) return;
+  initTouch.done = true; touch = true;
+  document.body.classList.add('touch'); document.body.classList.remove('has-cur');
+  document.querySelector('.cur')?.remove();
+  if(!(window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function')) enableTilt();
+
+  /* the hint: first tap asks for tilt (iPhone) and fires a star burst */
+  $('#touchHint').addEventListener('click', () => {
+    enableTilt();
+    const c = $('#stars').getBoundingClientRect();
+    starBurst(c.width*.5, c.height*.35); blip(330,.18,.05,'triangle'); navigator.vibrate?.([10,40,10]);
+    $('#hintTxt').textContent = 'Now tap anywhere in the stars';
+  });
+
+  /* the reel follows the phone's tilt, or scrolling when there is no gyroscope */
+  (function tiltLoop(){
+    requestAnimationFrame(tiltLoop);
+    let ry, rx;
+    if(tilt.live){ ry = -14 + tilt.x*18; rx = 6 - tilt.y*12; }
+    else { const p = Math.min(scrollY/600, 1); ry = -14 + Math.sin(performance.now()/2400)*6 + p*20; rx = 6 - p*10; }
+    reel.style.transform = `rotateY(${ry}deg) rotateX(${rx}deg)`;
+  })();
+
+  /* light sweeps across each capability card as it scrolls into view */
+  const sweepIO = new IntersectionObserver(es => es.forEach(e => {
+    if(!e.isIntersecting) return;
+    e.target.classList.remove('sweep'); void e.target.offsetWidth; e.target.classList.add('sweep');
+  }), {threshold:.6});
+  document.querySelectorAll('.cell').forEach(c => sweepIO.observe(c));
+
+  /* work cards lean with the tilt while on screen */
+  const onScreen = new Set();
+  const cardIO = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)), {threshold:.3});
+  document.querySelectorAll('.work').forEach(c => cardIO.observe(c));
+  (function cardLoop(){
+    requestAnimationFrame(cardLoop);
+    if(!tilt.live) return;
+    onScreen.forEach(c => c.style.transform = `perspective(900px) rotateY(${tilt.x*7}deg) rotateX(${-tilt.y*5}deg)`);
+  })();
+
+  /* the giant wordmark: a light sweeps by itself, and follows the finger */
+  let wmTouch = 0, wmVis = false;
+  new IntersectionObserver(([e]) => wmVis = e.isIntersecting).observe(wm);
+  wm.addEventListener('touchmove', e => { const r = wm.getBoundingClientRect(), t = e.touches[0]; wm.style.setProperty('--wx', (t.clientX-r.left)+'px'); wm.style.setProperty('--wy', (t.clientY-r.top)+'px'); wmTouch = performance.now(); }, {passive:true});
+  (function wmLoop(){
+    requestAnimationFrame(wmLoop);
+    if(!wmVis || performance.now() - wmTouch < 1500) return;
+    const t = performance.now()/1000, w = wm.clientWidth, h = wm.clientHeight;
+    wm.style.setProperty('--wx', (w*(.5 + Math.sin(t*.9)*.45))+'px');
+    wm.style.setProperty('--wy', (h*(.55 + Math.cos(t*1.3)*.2))+'px');
+  })();
+}
+if(touch) initTouch();
+addEventListener('touchstart', initTouch, {once:true, passive:true});
 </script>
 </body>
 </html>
