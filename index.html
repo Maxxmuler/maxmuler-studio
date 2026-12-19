@@ -644,35 +644,44 @@ header{transition:top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.
    img:   thumbnail image path/URL ("" = colour cover)
    live:  website / app link (for web & app projects)
    ===================================================== */
-const SHOWREEL = ""; // your best video link (YouTube or Drive)
+const SHOWREEL = "https://drive.google.com/file/d/1Oyjnrs-V07K1IMRRo0Kh1A4YKnWfFgyp/view"; // your best video link (YouTube or Drive)
 
 const WORKS = [
-  {cat:"Video", feat:true, title:"NGO Impact Documentary", client:"Organisation name · Year",
-   problem:"What did the organisation need? (e.g. show donors the real impact of a programme)",
-   action:"Interviews, shooting, editing, colour, music and subtitles.",
-   result:"Views, funding raised, used in donor meetings, etc.",
-   tags:["Premiere Pro","Documentary","Colour"], video:"", img:"", live:"", g:["#8b5cff","#22e4ff"]},
-  {cat:"Graphic", title:"Cultural Festival Identity", client:"Organisation name · Year",
-   problem:"What was the brief?", action:"Logo, posters, banners, social templates.", result:"Attendance, reach, feedback.",
-   tags:["Branding","Print","Social"], video:"", img:"", live:"", g:["#ff3d8b","#ffb347"]},
-  {cat:"Web", title:"Organisation Website", client:"Client name · Year",
-   problem:"What did the client need online?", action:"Design, development, hosting, SEO.", result:"Visitors, enquiries, speed score.",
-   tags:["HTML/CSS/JS","Responsive","SEO"], video:"", img:"", live:"", g:["#22e4ff","#1a5cff"]},
-  {cat:"App", title:"Mobile / Web App", client:"Project name · Year",
-   problem:"What problem does the app solve?", action:"UX design, build, testing, launch.", result:"Users, downloads, time saved.",
-   tags:["App","UI/UX"], video:"", img:"", live:"", g:["#3dffa8","#22a6ff"]},
-  {cat:"Audio", title:"Original Music & Sound Design", client:"Project name · Year",
-   problem:"What was needed?", action:"Composition, recording, mixing, mastering.", result:"Where it was used and how it performed.",
-   tags:["Music","Mixing"], video:"", img:"", live:"", g:["#ff3d8b","#8b5cff"]},
-  {cat:"AI", title:"AI-Powered Promo Video", client:"Project name · Year",
-   problem:"Tight budget or deadline?", action:"AI visuals and voice, edited in Premiere.", result:"Delivered in X days at Y% of usual cost.",
-   tags:["AI video","AI voice"], video:"", img:"", live:"", g:["#8b5cff","#3dffa8"]},
-  {cat:"Video", title:"Event Highlight Film", client:"Event name · Year",
-   problem:"Capture the event for people who couldn't attend.", action:"Multi-camera coverage, same-day edit.", result:"Shared by organisers, X views.",
-   tags:["Event","Same-day edit"], video:"", img:"", live:"", g:["#1a5cff","#ff3d8b"]},
-  {cat:"Graphic", title:"Social Media Campaign", client:"Client name · Year",
-   problem:"What did the campaign need to change?", action:"Content plan, reels, graphics, captions.", result:"Reach, engagement, shares.",
-   tags:["Reels","Content plan"], video:"", img:"", live:"", g:["#ffb347","#ff3d8b"]},
+  {cat:"Documentary", feat:true, title:"Shushilan Day 2025: The Documentary", client:"Shushilan · 2025",
+   problem:"Tell the story of a year of the organisation's work in one film for staff, partners and guests.",
+   action:"Story structure, interviews, field and event footage, editing, colour, music and titles.",
+   result:"A full-length documentary presented on Shushilan Day 2025.",
+   tags:["Documentary","Premiere Pro","Colour","Sound"], video:"https://drive.google.com/file/d/13R3VUeXOwvFO5LIWo5MYaR9yRnkA3F7m/view", img:"", live:"", g:["#8b5cff","#22e4ff"]},
+  {cat:"Event", title:"Upokulbondhu Day 2026", client:"Shushilan · 2026",
+   problem:"Capture a coastal community day and turn it into a film people want to share.",
+   action:"Event coverage, interviews, editing, motion titles and music.",
+   result:"An event film documenting Upokulbondhu (Friends of the Coast) Day 2026.",
+   tags:["Event film","Editing","Motion titles"], video:"https://drive.google.com/file/d/1Oyjnrs-V07K1IMRRo0Kh1A4YKnWfFgyp/view", img:"", live:"", g:["#22e4ff","#1a5cff"]},
+  {cat:"Awareness", title:"Sugar, the Silent Killer", client:"Shushilan Head Office · 2026",
+   problem:"Make a health message clear and memorable for a general audience.",
+   action:"Scripting, shooting, editing, graphics and sound design.",
+   result:"A health awareness film produced for the head office programme.",
+   tags:["Awareness","Health","Storytelling"], video:"https://drive.google.com/file/d/1ndj6y3CgT4seqwr2tP9ZfJKeIZ3xVEzD/view", img:"", live:"", g:["#ff3d8b","#ffb347"]},
+  {cat:"Music", title:"Prane Prane Mil Kore Dao", client:"Music video · 2026",
+   problem:"Bring a song of unity to the screen with visuals that match its emotion.",
+   action:"Music video editing, rhythm cutting, colour and audio mix.",
+   result:"A music video combining song, performance and organisational footage.",
+   tags:["Music video","Audio mix","Editing"], video:"https://drive.google.com/file/d/1NXPXghSPPda6GNxPGi1EgRUQnwPHrcHS/view", img:"", live:"", g:["#ff3d8b","#8b5cff"]},
+  {cat:"AI", title:"AI Film for Shushilan Day 2026", client:"Shushilan · 2026",
+   problem:"Create a fresh, eye-catching film for the day on a tight timeline.",
+   action:"AI-generated visuals and voice, combined and finished in Premiere Pro.",
+   result:"An AI-assisted video produced for Shushilan Day 2026.",
+   tags:["AI video","AI voice","Premiere Pro"], video:"https://drive.google.com/file/d/1wgUBOdcR9mDoo9hO4o3mKwjb3uAwACtD/view", img:"", live:"", g:["#8b5cff","#3dffa8"]},
+  {cat:"Event", title:"Pohela Boishakh 1433", client:"Shushilan Head Office · 2026",
+   problem:"Share the colour and energy of the Bengali New Year celebration.",
+   action:"Multi-moment coverage and a short, fast-paced edit with music.",
+   result:"A short celebration film of Pohela Boishakh 1433 at the head office.",
+   tags:["Culture","Short film","Event"], video:"https://drive.google.com/file/d/1xSvRlwCyj8XNcH9ip99C354OX-SwIXnH/view", img:"", live:"", g:["#ffb347","#ff3d8b"]},
+  {cat:"Web", title:"Maxmuler Studio Portfolio", client:"Personal project · 2026",
+   problem:"Build a portfolio that feels as creative as the work it shows.",
+   action:"Design and front-end development: interactive starfield, 3D, sound, touch and tilt effects.",
+   result:"This website: fast, responsive and hosted on GitHub Pages.",
+   tags:["HTML/CSS/JS","Interaction","GitHub Pages"], video:"", img:"", live:"https://github.com/Maxxmuler/maxmuler-studio", g:["#22e4ff","#8b5cff"]},
 ];
 const SKILLS = ["Video Editing","Documentary","Graphic Design","Motion Graphics","Audio & Music","Web Development","App Development","AI Creative","Digital Campaigns","Events & Culture"];
 /* ===================================================== */
@@ -691,6 +700,7 @@ function embed(url, autoplay){
   return `<iframe src="${url}" title="Media" allowfullscreen></iframe>`;
 }
 const ytThumb = url => { const m = url && url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg` : ""; };
+const driveThumb = url => { const m = url && url.match(/drive\.google\.com\/file\/d\/([\w-]+)/); return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1280` : ""; };
 
 /* loader */
 (() => {
@@ -747,7 +757,8 @@ navl.addEventListener('click', e => { if(e.target.tagName==='A'){ navl.classList
 /* works */
 const icon = w => w.video ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>'
   : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg>';
-const cover = w => { const src = w.img || ytThumb(w.video); return `<div class="bgc" style="background:linear-gradient(135deg,${w.g[0]},${w.g[1]})">${src?`<img src="${src}" alt="" loading="lazy">`:''}</div>`; };
+const cover = w => { const src = w.img || ytThumb(w.video) || driveThumb(w.video); return `<div class="bgc" style="background:linear-gradient(135deg,${w.g[0]},${w.g[1]})">${src?`<img src="${src}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div>`; };
+{ const rt = ytThumb(SHOWREEL) || driveThumb(SHOWREEL); if(rt) $('#reelScr').insertAdjacentHTML('afterbegin', `<img src="${rt}" alt="" referrerpolicy="no-referrer" onerror="this.remove()" style="opacity:.6">`); }
 $('#works').innerHTML = WORKS.map((w,i)=>`
   <button class="work rv ${w.feat?'feat':''}" data-cat="${w.cat}" data-i="${i}" aria-label="Open project: ${w.title}">
     <div class="thumb">${cover(w)}<span class="kind mono">${w.cat}</span><span class="act">${icon(w)}</span></div>
