@@ -161,7 +161,7 @@ const SKILLS = ["Smartphone Filmmaking","Video Editing","Documentary","Graphic D
 /* TOOLKIT: [app, level 40-95, note] — level words: 95 Expert · 80 Advanced · 60 Intermediate · 40 Basic */
 const KIT = [
   {t:"Video & Motion", k:"Film", sum:"Documentaries, event films and reels, shot on a phone and finished in Premiere Pro.", items:[
-    ["Adobe Premiere Pro",95,"Main editor · 190+ project files, every film on this site"],
+    ["Adobe Premiere Pro",95,"Main editor · 999+ project files, every film on this site"],
     ["Smartphone cinematography",95,"All films shot on a phone"],
     ["Adobe After Effects",80,"Titles & motion graphics, with Red Giant Magic Bullet and aescripts plug-ins"],
     ["OBS Studio",80,"Live streams and Zoom programme recording"],
@@ -175,7 +175,7 @@ const KIT = [
     ["Bangla typography",95,"Bijoy Bayanno, SutonnyMJ and Unicode Bangla layout"],
     ["Canva",80,"Fast social graphics"]]},
   {t:"Music Production", k:"Studio", sum:"Recording, arranging, vocal tuning, mixing and mastering.", items:[
-    ["PreSonus Studio One",95,"Main DAW · 330+ song projects"],
+    ["PreSonus Studio One",95,"Main DAW · 500+ song projects"],
     ["Steinberg Cubase",80,"Recording & arranging (Cubase 5 to 13)"],
     ["FL Studio",60,"Beat making · 90 projects"],
     ["Celemony Melodyne · Antares Auto-Tune",80,"Vocal tuning"],
