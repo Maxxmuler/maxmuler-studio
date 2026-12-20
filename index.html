@@ -86,9 +86,15 @@ footer .tag{color:var(--cy);letter-spacing:.3em}
 .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
 
 /* reel */
-.reel-wrap{perspective:1200px}
-.reel{position:relative;aspect-ratio:47/56;border-radius:28px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(160deg,rgba(139,92,255,.25),rgba(34,228,255,.08) 50%,rgba(255,61,139,.18));backdrop-filter:blur(18px);overflow:hidden;transform:rotateY(-14deg) rotateX(6deg);box-shadow:0 40px 120px -20px rgba(139,92,255,.5);transition:transform .2s ease-out}
-.reel .scr{position:absolute;inset:4% 4% 28%;border-radius:18px;background:radial-gradient(circle at 30% 30%,#2a1d6b,#07081a 70%);overflow:hidden}
+.reel-wrap{perspective:900px;transform-style:preserve-3d;width:100%;max-width:340px;justify-self:center}
+.reel-wrap::after{content:"";position:absolute;left:8%;right:8%;bottom:-46px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(139,92,255,.55),transparent);filter:blur(8px);animation:rshadow 6s ease-in-out infinite;pointer-events:none}
+@keyframes rshadow{50%{transform:scaleX(.82);opacity:.6}}
+.reel{position:relative;aspect-ratio:47/56;border-radius:26px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(160deg,#241a52,#0d1424 50%,#2a1030);transform-style:preserve-3d;transform:rotateY(-18deg) rotateX(8deg);box-shadow:0 40px 100px -20px rgba(139,92,255,.6),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .2s ease-out}
+.reel::before{content:"";position:absolute;inset:0;border-radius:inherit;transform:translateZ(-26px);background:linear-gradient(160deg,var(--vi),var(--cy));opacity:.35;filter:blur(2px)}
+.reel::after{content:"";position:absolute;inset:0;border-radius:inherit;transform:translateZ(-13px);border:1px solid rgba(255,255,255,.08);background:rgba(10,12,24,.9)}
+.reel .scr{position:absolute;inset:4% 4% 28%;border-radius:16px;background:radial-gradient(circle at 30% 30%,#2a1d6b,#07081a 70%);overflow:hidden;transform:translateZ(34px);box-shadow:0 18px 40px -10px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.1)}
+.reel .tl{transform:translateZ(20px)}
+.reel-wrap .hud{transform:translateZ(70px)}
 .reel .scr::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px);pointer-events:none}
 .reel .scr img,.reel .scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .playbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;background:rgba(255,255,255,.08);backdrop-filter:blur(6px);transition:transform .2s,background .2s;z-index:2}
@@ -169,6 +175,33 @@ section{padding:clamp(80px,11vw,130px) 0;position:relative}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
 .chip{font-family:"JetBrains Mono";font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
 .hide{display:none!important}
+/* folders */
+.folders{display:grid;grid-template-columns:repeat(5,1fr);gap:34px 22px;perspective:1000px}
+@media (max-width:1000px){.folders{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.folders{grid-template-columns:repeat(2,1fr);gap:28px 14px}.fmeta{flex-direction:column;gap:2px}.fmeta b{font-size:15px}}
+.folders[hidden],#fopen[hidden]{display:none}
+.folder{display:flex;flex-direction:column;gap:14px;text-align:left;cursor:pointer;background:none;border:0;color:inherit;padding:0}
+.f3d{position:relative;display:block;aspect-ratio:5/3.6;transform-style:preserve-3d;transform:rotateX(14deg);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.folder:hover .f3d,.folder:focus-visible .f3d{transform:rotateX(4deg) rotateY(-8deg) translateY(-6px)}
+.fback{position:absolute;inset:0;border-radius:10px 14px 14px 14px;background:linear-gradient(150deg,color-mix(in srgb,var(--c1) 55%,#111),color-mix(in srgb,var(--c2) 45%,#0a0a12));transform:translateZ(-14px);box-shadow:0 22px 40px -18px rgba(0,0,0,.9)}
+.fback::before{content:"";position:absolute;left:0;top:-11px;width:42%;height:14px;border-radius:9px 9px 0 0;background:inherit}
+.sheet{position:absolute;left:9%;right:9%;top:8%;height:72%;border-radius:8px;overflow:hidden;border:2px solid rgba(255,255,255,.85);background:#111;transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.sheet .bgc{position:absolute;inset:0}
+.sheet img{width:100%;height:100%;object-fit:cover}
+.sheet.s0{transform:translateZ(-8px)}
+.sheet.s1{transform:translateZ(-10px) rotate(-4deg)}
+.sheet.s2{transform:translateZ(-12px) rotate(4deg)}
+.folder:hover .sheet.s0{transform:translateZ(6px) translateY(-34%)}
+.folder:hover .sheet.s1{transform:translateZ(2px) translate(-18%,-22%) rotate(-12deg)}
+.folder:hover .sheet.s2{transform:translateZ(0) translate(18%,-22%) rotate(12deg)}
+.ffront{position:absolute;left:0;right:0;bottom:0;height:62%;border-radius:12px;background:linear-gradient(160deg,color-mix(in srgb,var(--c1) 70%,#fff 8%),color-mix(in srgb,var(--c2) 75%,#000 20%));transform-origin:bottom;transform:translateZ(8px);transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 -6px 18px -8px rgba(0,0,0,.6)}
+.folder:hover .ffront{transform:translateZ(8px) rotateX(-24deg)}
+.ftab{position:absolute;left:12px;bottom:12px;width:34%;height:6px;border-radius:4px;background:rgba(255,255,255,.35)}
+.fmeta{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.fmeta b{font-size:17px;font-weight:600}
+.fbar{display:flex;align-items:center;gap:22px;margin-bottom:30px;flex-wrap:wrap}
+.fbar h3{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.02em;margin-top:4px}
+@media (prefers-reduced-motion:reduce){.f3d,.sheet,.ffront{transition:none}}
 
 /* modal */
 dialog{border:1px solid var(--line2);border-radius:24px;max-width:880px;width:calc(100% - 28px);background:#0b0d16;color:var(--text);padding:0;margin:auto}
@@ -186,15 +219,6 @@ dialog::backdrop{background:rgba(2,3,6,.82);backdrop-filter:blur(6px)}
 
 /* AI lab */
 .lab{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.compare{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;border:1px solid var(--line2);user-select:none}
-.compare .side{position:absolute;inset:0}
-.compare .before{background:linear-gradient(135deg,#2b2f3a,#151821);filter:grayscale(1)}
-.compare .after{background:radial-gradient(circle at 70% 30%,rgba(255,61,139,.7),transparent 45%),radial-gradient(circle at 25% 75%,rgba(34,228,255,.7),transparent 45%),linear-gradient(135deg,#2a1d6b,#07081a);clip-path:inset(0 0 0 var(--pos,50%))}
-.compare .side img{width:100%;height:100%;object-fit:cover}
-.compare .lbl{position:absolute;top:14px;padding:5px 11px;border-radius:999px;background:rgba(0,0,0,.55);z-index:2}
-.compare .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:#fff;z-index:3;box-shadow:0 0 14px var(--cy)}
-.compare .handle::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:18px}
-.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4}
 .lab ul{list-style:none;display:grid;gap:14px;margin-top:26px}
 .lab li{display:flex;gap:14px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
 .lab li b{color:var(--cy);font-family:"JetBrains Mono";font-weight:400}
@@ -216,6 +240,45 @@ dialog::backdrop{background:rgba(2,3,6,.82);backdrop-filter:blur(6px)}
 .tline div{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
 
 /* quotes */
+.about .lead{font-size:18px;color:var(--text)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 4px}
+.stats div{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:14px 12px}
+.stats b{display:block;font-size:26px;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{font-size:12.5px;color:var(--muted)}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+.more{margin-top:22px;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
+.more summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;font-weight:600;font-size:15px}
+.more summary::-webkit-details-marker{display:none}
+.more summary i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);color:var(--cy);transition:transform .25s}
+.more[open] summary i{transform:rotate(45deg)}
+.more summary:hover{background:var(--panel2)}
+.more-in{padding:4px 18px 16px}
+.more-in .tline{margin-top:10px}
+.kit{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.kcard{border-radius:22px;border:1px solid var(--line);background:var(--panel);padding:24px 24px 18px;transition:border-color .3s}
+.kcard:hover{border-color:rgba(34,228,255,.35)}
+.kcard h3{font-size:20px;margin:10px 0 6px}
+.ksum{color:var(--muted);font-size:14px;margin-bottom:14px;min-height:42px}
+.ktop{display:flex;flex-wrap:wrap;gap:6px}
+.ktop span{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;border:1px solid var(--line2);font-size:13px}
+.ktop span em{font-style:normal;width:7px;height:7px;border-radius:50%;background:var(--cy)}
+.ktop span em.a{background:var(--vi)}.ktop span em.i{background:var(--mg)}
+.kcard .more{margin-top:16px;border-radius:14px}
+.kcard .more summary{padding:11px 14px;font-size:13.5px}
+.kcard .more summary i{width:22px;height:22px}
+.kcard .more-in{padding:0 14px 8px}
+.klegend{display:flex;gap:16px;flex-wrap:wrap;margin:-30px 0 26px;color:var(--muted);font-size:13px}
+.klegend span{display:inline-flex;align-items:center;gap:6px}
+.klegend em{width:8px;height:8px;border-radius:50%;background:var(--cy)}.klegend em.a{background:var(--vi)}.klegend em.i{background:var(--mg)}.klegend em.b{background:var(--muted)}
+.ktop span em.b{background:var(--muted)}
+.lv{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.lv small{grid-column:1/-1;color:var(--muted);font-size:12.5px}
+.lv em{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--cy)}
+.lv i{grid-column:1/-1;height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}
+.lv i b{display:block;height:100%;width:var(--w);border-radius:4px;background:linear-gradient(90deg,var(--cy),var(--vi))}
+.kit-note{color:var(--muted);font-size:13px;margin-top:22px}
+@media (max-width:1000px){.kit{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.kit{grid-template-columns:1fr}}
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .quote{padding:28px;border-radius:22px;border:1px solid var(--line);background:var(--panel)}
 .quote p{font-size:17px;margin-bottom:22px}
@@ -228,6 +291,22 @@ dialog::backdrop{background:rgba(2,3,6,.82);backdrop-filter:blur(6px)}
 .contact h2{font-size:clamp(2.8rem,8vw,7rem);letter-spacing:-.045em;line-height:.95;margin:18px auto 26px;max-width:14ch}
 .contact p{color:var(--muted);max-width:52ch;margin:0 auto 36px;font-size:17px}
 .contact .cta{justify-content:center}
+.links{display:grid;grid-template-columns:2fr 1fr;gap:18px;max-width:980px;margin:40px auto 0;text-align:left}
+.lgroup{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.lgroup>.mono{grid-column:1/-1;margin-bottom:2px}
+.links .lgroup:last-child{grid-template-columns:1fr}
+.lk{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);transition:transform .25s,border-color .25s,background .25s}
+.lk:hover{transform:translateY(-3px);border-color:var(--cy);background:var(--panel2)}
+.lk b{display:block;font-size:14.5px;font-weight:600}
+.lk small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
+.lk>span:nth-child(2){flex:1;min-width:0}
+.lk i{font-style:normal;color:var(--muted);transition:color .25s}
+.lk:hover i{color:var(--cy)}
+.li{flex:0 0 36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:700}
+.li.yt{background:rgba(255,0,0,.15);color:#ff4d4d}
+.li.gh{background:rgba(255,255,255,.08);color:var(--text);font-family:"JetBrains Mono",monospace;font-size:11px}
+.li.em{background:color-mix(in srgb,var(--cy) 15%,transparent);color:var(--cy)}
+@media (max-width:800px){.links{grid-template-columns:1fr}.lgroup{grid-template-columns:1fr}}
 .socials{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px}
 .socials a{padding:10px 18px;border-radius:999px;border:1px solid var(--line2);font-size:14px;transition:all .2s}
 .socials a:hover{border-color:var(--cy);color:var(--cy)}
@@ -369,6 +448,16 @@ header{transition:top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.
 .floaty{animation:floaty 6s ease-in-out infinite}
 @keyframes floaty{50%{translate:0 -18px}}
 /* pinned horizontal process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s;perspective:900px}
+.step{position:relative;padding:22px 22px 20px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));transition:transform .35s,border-color .35s}
+.step:hover{transform:translateY(-4px) rotateX(4deg);border-color:rgba(34,228,255,.35)}
+.step::before{content:"";position:absolute;left:22px;right:22px;top:0;height:2px;background:var(--grad);border-radius:2px;opacity:.8}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--bg2);border:1px solid var(--line2);color:var(--cy);z-index:2}
+.snum{font-family:Sora,Inter,sans-serif;font-size:34px;font-weight:600;line-height:1;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--cy) 70%,transparent)}
+.step h3{font-size:19px;margin-top:14px}
+.step p{color:var(--muted);font-size:14px;margin-top:6px}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}.step:nth-child(2)::after{display:none}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}.step::after{display:none}}
 .htrack{display:flex;gap:24px}
 .panel{position:relative;flex:0 0 min(460px,40vw);min-height:340px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));backdrop-filter:blur(12px);padding:34px;display:flex;flex-direction:column;overflow:hidden}
 .panel .num{font-size:clamp(80px,9vw,140px);line-height:.85;font-weight:600;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--cy) 60%,transparent)}
@@ -440,7 +529,7 @@ header{transition:top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.
   <nav class="wrap" aria-label="Main">
     <a href="#top" class="logo"><img class="mk" src="assets/mark.png" alt="Maxmuler logo" width="38" height="38"><b class="lt" data-t="MAXMULER">MAXMULER</b><span>/studio</span></a>
     <div class="navl mono" id="navl">
-      <a href="#work">01 Work</a><a href="#services">02 Services</a><a href="#lab">03 AI Lab</a><a href="#about">04 About</a><a href="#contact">05 Contact</a>
+      <a href="#work">01 Work</a><a href="#services">02 Services</a><a href="#lab">03 AI Lab</a><a href="#about">04 About</a><a href="#toolkit">05 Toolkit</a><a href="#contact">06 Contact</a>
     </div>
     <a href="#contact" class="pill">Start a project →</a>
     <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false"><span class="hb" aria-hidden="true"><i></i><i></i><i></i></span></button>
@@ -511,10 +600,13 @@ header{transition:top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.
   <div class="wrap">
     <div class="sec-head rv">
       <div><span class="mono">// 01 · Selected work</span><h2>Projects that <span class="g">moved</span> people.</h2></div>
-      <p>Every film here was <b>shot on a smartphone</b> and finished in Adobe Premiere Pro, After Effects, Photoshop and Illustrator. Open a card to see the full story.</p>
+      <p>Every film here was <b>shot on a smartphone</b> and finished in Adobe Premiere Pro, After Effects, Photoshop and Illustrator. Open a folder, then a project, to see the full story.</p>
     </div>
-    <div class="filters rv" id="filters" role="group" aria-label="Filter projects"></div>
-    <div class="works" id="works"></div>
+    <div class="folders rv" id="folders" role="group" aria-label="Project folders"></div>
+    <div id="fopen" hidden>
+      <div class="fbar"><button class="btn b2" id="fback" type="button">← All folders</button><div><span class="mono" id="fcount"></span><h3 id="fname"></h3></div></div>
+      <div class="works" id="works"></div>
+    </div>
   </div>
 </section>
 
@@ -538,20 +630,12 @@ header{transition:top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.
 <section id="lab" style="background:linear-gradient(180deg,transparent,rgba(139,92,255,.05),transparent)">
   <div class="wrap lab">
     <div class="rv">
-      <div class="compare" id="compare">
-        <!-- EDIT: put your own before/after images inside the two .side divs: <img src="work/before.jpg" alt=""> -->
-        <div class="side before"></div>
-        <div class="side after"></div>
-        <span class="lbl mono" style="left:14px">Before</span><span class="lbl mono" style="right:14px">After · AI</span>
-        <div class="handle"></div>
-        <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
-      </div>
-    </div>
-    <div class="rv">
       <span class="mono">// 03 · AI Lab</span>
       <h2 style="font-size:clamp(2.2rem,4.6vw,3.6rem);letter-spacing:-.035em;line-height:1.02;margin:14px 0 18px">Human story.<br><span class="g">AI speed.</span></h2>
       <p style="color:var(--muted);max-width:46ch">I use AI where it adds value, never where it replaces the story. The result is faster delivery and lower cost, and the quality stays the same.</p>
-      <ul>
+    </div>
+    <div class="rv">
+      <ul style="margin-top:0">
         <li><b>01</b><span>AI image & visual generation for campaigns and concepts</span></li>
         <li><b>02</b><span>AI voice-over, cleanup and translation for Bangla & English</span></li>
         <li><b>03</b><span>AI-assisted editing, subtitles and content repurposing</span></li>
@@ -561,16 +645,16 @@ header{transition:top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.
   </div>
 </section>
 
-<!-- ============ PROCESS (pinned, scrolls sideways on desktop) ============ -->
-<section id="process" class="hscroll">
-  <div class="pin">
-    <div class="wrap"><div class="sec-head rv"><div><span class="mono">// Workflow</span><h2>A clear process.<br><span class="m">No surprises.</span></h2></div>
-      <p>Management training meets creative craft: every project is planned, on brief and on time.</p></div></div>
-    <div class="htrack" id="htrack">
-      <div class="panel"><span class="mono">Step 01</span><div class="num">01</div><h3>Discover</h3><p>Audience, message and goal, understood before anything is made.</p><i class="bar"></i></div>
-      <div class="panel"><span class="mono">Step 02</span><div class="num">02</div><h3>Plan & Script</h3><p>Concept, script, storyboard or wireframe and schedule, agreed up front.</p><i class="bar"></i></div>
-      <div class="panel"><span class="mono">Step 03</span><div class="num">03</div><h3>Produce</h3><p>Shoot, design, record, edit and code, with AI where it saves time.</p><i class="bar"></i></div>
-      <div class="panel"><span class="mono">Step 04</span><div class="num">04</div><h3>Deliver</h3><p>Exported or deployed for every platform, with revisions included.</p><i class="bar"></i></div>
+<!-- ============ PROCESS (four compact steps) ============ -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="mono">// Workflow</span><h2>A clear process.<br><span class="m">No surprises.</span></h2></div>
+      <p>Management training meets creative craft: every project is planned, on brief and on time.</p></div>
+    <div class="steps rv">
+      <div class="step"><span class="snum">01</span><h3>Discover</h3><p>Audience, message and goal, understood first.</p></div>
+      <div class="step"><span class="snum">02</span><h3>Plan & Script</h3><p>Concept, script and schedule, agreed up front.</p></div>
+      <div class="step"><span class="snum">03</span><h3>Produce</h3><p>Shoot, design, record, edit and code.</p></div>
+      <div class="step"><span class="snum">04</span><h3>Deliver</h3><p>Ready for every platform, revisions included.</p></div>
     </div>
   </div>
 </section>
@@ -586,32 +670,46 @@ header{transition:top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.
     <div class="rv">
       <span class="mono">// 04 · About</span>
       <h2>Creative by practice.<br><span class="g">Strategic by training.</span></h2>
-      <p>I'm the creator behind <strong>Maxmuler Studio</strong>, a multimedia storyteller working across video, documentary, graphic and motion design, audio and music, web and app development, and AI-driven content.</p>
-      <p>My work grew out of NGOs, cultural organisations and community events, where a story has to reach real people on real budgets. I'm completing a <strong>Master's in Management</strong>, which lets me connect creative work to business goals: brand, communication and measurable impact.</p>
-      <p>Now I'm bringing this mix to <strong>corporate communication, digital content and brand teams</strong>.</p>
+      <p class="lead"><strong>Maxmuler Sarker Sunam</strong> · Multimedia producer, YouTube Technician at <strong>Shushilan</strong> (NGO) and tabla musician, based in Khulna, Bangladesh. I make films, design, music and software, from the idea to the final export.</p>
+      <div class="stats">
+        <div><b>2016</b><span>Working since</span></div>
+        <div><b>190+</b><span>Edit projects</span></div>
+        <div><b>330+</b><span>Songs produced</span></div>
+        <div><b>45</b><span>Pro tools</span></div>
+      </div>
       <div class="tools">
-        <!-- EDIT: add or remove tools -->
-        <span>Premiere Pro</span><span>Media Encoder</span><span>Photoshop</span><span>Illustrator</span><span>After Effects</span><span>Audition</span><span>Canva</span><span>Smartphone cinematography</span><span>HTML / CSS / JS</span><span>AI tools</span>
+        <span>Video & Documentary</span><span>Graphic Design</span><span>Music Production</span><span>Live Sound</span><span>Web & Apps</span><span>AI Content</span>
       </div>
+      <details class="more">
+        <summary><span>Full profile: experience & education</span><i aria-hidden="true">+</i></summary>
+        <div class="more-in">
+      <p>I'm the creator behind <strong>Maxmuler Studio</strong>, a multimedia storyteller working across video, documentary, graphic and motion design, audio and music, web and app development, and AI-driven content.</p>
+      <p>Since 2024 I've been the <strong>YouTube Technician at Shushilan</strong>, where I make the organisation's films, social content, publication artwork and event media, and run the sound system at its programmes. Before that I spent two years as a performer and audio-visual editor at <strong>Rupantar</strong>, working on folk "pot shows", theatre and documentaries.</p>
+      <p>I'm also a musician. I've taught <strong>tabla</strong> at music academies in Khulna, and I play keyboard, harmonium, flute, guitar, ukulele and mandolin. I write scripts for dramas and documentaries too. I'm completing a <strong>Master's in Management</strong>, which helps me connect creative work to goals: brand, communication and measurable impact.</p>
       <div class="tline">
-        <div><span class="mono" style="color:var(--cy)">Now</span><span>Master's in Management (final year)</span></div>
-        <div><span class="mono" style="color:var(--cy)">Ongoing</span><span>Freelance: video, design, audio, web, apps & AI</span></div>
-        <div><span class="mono" style="color:var(--cy)">Experience</span><span>NGO communication, cultural programmes, events & documentaries</span></div>
-        <div><span class="mono" style="color:var(--cy)">Completed</span><span>Bachelor's degree</span></div>
+        <div><span class="mono" style="color:var(--cy)">2024 – now</span><span>YouTube Technician · Shushilan (NGO), Khulna</span></div>
+        <div><span class="mono" style="color:var(--cy)">2022 – 2024</span><span>Performer & audio-visual editor · Rupantar (NGO), Khulna</span></div>
+        <div><span class="mono" style="color:var(--cy)">2020</span><span>Awareness campaign performer · Shushilan (NGO)</span></div>
+        <div><span class="mono" style="color:var(--cy)">2016 – 2019</span><span>Computer operator & print design · Nagar Hut Stationery, Fair Travel Ltd.; Supervisor · Piyal Decorator</span></div>
+        <div><span class="mono" style="color:var(--cy)">Ongoing</span><span>Tabla instructor at music academies · freelance video editing · Maxmuler Studio</span></div>
+        <div><span class="mono" style="color:var(--cy)">Education</span><span>Master's in Management (final year) · BBS, Govt. Hazi Muhammad Muhsin College (2022)</span></div>
       </div>
+        </div>
+      </details>
     </div>
   </div>
 </section>
 
-<!-- ============ TESTIMONIALS (EDIT with real quotes, or delete this section) ============ -->
-<section id="words">
+<!-- ============ TOOLKIT (apps & skill levels; EDIT the levels: data-l = 95 Expert, 80 Advanced, 60 Intermediate, 40 Basic) ============ -->
+<section id="toolkit">
   <div class="wrap">
-    <div class="sec-head rv"><div><span class="mono">// Kind words</span><h2>What collaborators say.</h2></div></div>
-    <div class="quotes rv">
-      <div class="quote"><p>"Add a short quote from an NGO or organisation about what they valued in your work."</p><div class="who"><div class="av">A</div><div>Name<small>Role, Organisation</small></div></div></div>
-      <div class="quote"><p>"Add a quote from an event or programme organiser about the result you delivered."</p><div class="who"><div class="av">B</div><div>Name<small>Role, Organisation</small></div></div></div>
-      <div class="quote"><p>"Add a quote from a web or app client about speed, quality and reliability."</p><div class="who"><div class="av">C</div><div>Name<small>Role, Organisation</small></div></div></div>
+    <div class="sec-head rv">
+      <div><span class="mono">// 05 · Toolkit</span><h2>The apps I use.<br><span class="m">And how well.</span></h2></div>
+      <p>Every app here is installed and in daily use on my own workstation. The levels come from real project work, not from a tutorial.</p>
     </div>
+    <div class="klegend"><span><em></em>Expert</span><span><em class="a"></em>Advanced</span><span><em class="i"></em>Intermediate</span><span><em class="b"></em>Basic</span></div>
+    <div class="kit" id="kit"></div>
+    <p class="kit-note">Web and app projects are built with AI coding assistants, which lets me ship working software quickly as a one-person studio.</p>
   </div>
 </section>
 
@@ -621,17 +719,25 @@ header{transition:top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.
   <div class="cube-wrap floaty" data-speed="-0.12" style="right:8%;top:16%" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   <div class="cube-wrap floaty" data-speed="0.1" style="left:7%;bottom:14%;width:80px;height:80px;animation-delay:-3s" aria-hidden="true"><div class="cube" style="animation-duration:22s"><i style="transform:translateZ(40px)"></i><i style="transform:rotateY(180deg) translateZ(40px)"></i><i style="transform:rotateY(90deg) translateZ(40px)"></i><i style="transform:rotateY(-90deg) translateZ(40px)"></i><i style="transform:rotateX(90deg) translateZ(40px)"></i><i style="transform:rotateX(-90deg) translateZ(40px)"></i></div></div>
   <div class="wrap rv">
-    <span class="mono">// 05 · Contact</span>
+    <span class="mono">// 06 · Contact</span>
     <h2>Let's create the <span class="g">future</span>.</h2>
     <p>Open to full-time roles in digital content & communication, and to freelance video, design, web and app projects.</p>
     <div class="cta">
-      <!-- EDIT: your email and CV file -->
-      <a class="btn b1" href="mailto:hello@example.com">✉ hello@example.com</a>
-      <a class="btn b2" href="cv.pdf" download>Download CV</a>
+      <a class="btn b1" href="mailto:sunamsarker98@gmail.com">✉ sunamsarker98@gmail.com</a>
+      <!-- EDIT: add a CV button when cv.pdf is in the repo: <a class="btn b2" href="cv.pdf" download>Download CV</a> -->
     </div>
-    <div class="socials">
-      <!-- EDIT: your links -->
-      <a href="#" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@MaxmulerS" target="_blank" rel="noopener">YouTube · Music</a><a href="https://www.youtube.com/@Kenobaz" target="_blank" rel="noopener">YouTube · Kenobaz</a><a href="https://www.youtube.com/@hridoybhumirgaan" target="_blank" rel="noopener">YouTube · Hridoy Bhumir Gaan</a><a href="https://www.youtube.com/@shushilanbd" target="_blank" rel="noopener">YouTube · Hridoye Bosobas</a><a href="#" target="_blank" rel="noopener">Behance</a><a href="https://github.com/Maxxmuler" target="_blank" rel="noopener">GitHub</a><a href="#" target="_blank" rel="noopener">Facebook</a>
+    <!-- EDIT: links. Add LinkedIn / Facebook / Behance here when you have the real addresses -->
+    <div class="links">
+      <div class="lgroup"><span class="mono">YouTube channels</span>
+        <a class="lk" href="https://www.youtube.com/@MaxmulerS" target="_blank" rel="noopener"><span class="li yt">▶</span><span><b>Max Muler</b><small>Tabla & music · @MaxmulerS</small></span><i>↗</i></a>
+        <a class="lk" href="https://www.youtube.com/@Kenobaz" target="_blank" rel="noopener"><span class="li yt">▶</span><span><b>Kenobaz</b><small>Why? explainers · @Kenobaz</small></span><i>↗</i></a>
+        <a class="lk" href="https://www.youtube.com/@hridoybhumirgaan" target="_blank" rel="noopener"><span class="li yt">▶</span><span><b>Hridoy Bhumir Gaan</b><small>Folk & life songs · @hridoybhumirgaan</small></span><i>↗</i></a>
+        <a class="lk" href="https://www.youtube.com/@shushilanbd" target="_blank" rel="noopener"><span class="li yt">▶</span><span><b>Hridoye Bosobas</b><small>Shushilan channel · @shushilanbd</small></span><i>↗</i></a>
+      </div>
+      <div class="lgroup"><span class="mono">Code & contact</span>
+        <a class="lk" href="https://github.com/Maxxmuler" target="_blank" rel="noopener"><span class="li gh">&lt;/&gt;</span><span><b>GitHub</b><small>Websites & apps · Maxxmuler</small></span><i>↗</i></a>
+        <a class="lk" href="mailto:sunamsarker98@gmail.com"><span class="li em">✉</span><span><b>Email</b><small>sunamsarker98@gmail.com</small></span><i>↗</i></a>
+      </div>
     </div>
   </div>
 </section>
@@ -741,8 +847,92 @@ const WORKS = [
    action:"Design and front-end development: interactive starfield, 3D, sound, touch and tilt effects.",
    result:"This website: fast, responsive and hosted on GitHub Pages.",
    tags:["HTML/CSS/JS","Interaction","GitHub Pages"], video:"", img:"", live:"https://github.com/Maxxmuler/maxmuler-studio", g:["#22e4ff","#8b5cff"]},
+  {cat:"App", title:"Max Mini Studio", client:"Desktop & Android app · 2026",
+   problem:"Record and stream programmes with a simple studio tool that works on both PC and phone.",
+   action:"Designed and built an OBS-style recording and streaming app with Electron and Node.js for Windows, plus an Android APK, with its own virtual camera and Maxmuler branding.",
+   result:"A working studio app (version 2.3) installed and used for live programme recording.",
+   tags:["Electron","Node.js","Android","Streaming"], video:"", img:"", live:"", g:["#22e4ff","#3dffa8"]},
+  {cat:"App", title:"Offline Video Editor for Android", client:"Shushilan · App",
+   problem:"Give field staff a free video editor that works on low-cost phones without internet.",
+   action:"Built an Android app in Kotlin with timeline editing, smart tools and on-device English speech-to-subtitle using a bundled Vosk model, so no data leaves the phone.",
+   result:"A free, fully offline editor with installation and device-compatibility guides.",
+   tags:["Android","Kotlin","Offline AI","Subtitles"], video:"", img:"", live:"", g:["#8b5cff","#22a6ff"]},
+  {cat:"Web", title:"Lyricist: Song-Lyrics Platform", client:"Web platform · 2026",
+   problem:"Give lyricists and singers one place to publish songs, recordings and competitions in Bangla and English.",
+   action:"Built a full Laravel 12 and MySQL platform: song and audio library, recordings, search, competitions, visitor analytics, SEO and a secure admin panel, packaged for cPanel hosting.",
+   result:"A complete, deployable lyrics website with its own admin dashboard.",
+   tags:["Laravel","PHP","MySQL","Bilingual"], video:"", img:"", live:"", g:["#ffb347","#22e4ff"]},
 ];
-const SKILLS = ["Smartphone Filmmaking","Video Editing","Documentary","Graphic Design","Motion Graphics","Audio & Music","Tabla","Live Sound","Web Development","App Development","AI Creative","Digital Campaigns","YouTube Content","Events & Culture"];
+const SKILLS = ["Smartphone Filmmaking","Video Editing","Documentary","Graphic Design","Motion Graphics","Audio & Music","Mixing & Mastering","Tabla","Live Sound","Script Writing","Web Development","App Development","AI Creative","AI Voice-over","Digital Campaigns","YouTube Content","Events & Culture"];
+
+/* TOOLKIT: [app, level 40-95, note] — level words: 95 Expert · 80 Advanced · 60 Intermediate · 40 Basic */
+const KIT = [
+  {t:"Video & Motion", k:"Film", sum:"Documentaries, event films and reels, shot on a phone and finished in Premiere Pro.", items:[
+    ["Adobe Premiere Pro",95,"Main editor · 190+ project files, every film on this site"],
+    ["Smartphone cinematography",95,"All films shot on a phone"],
+    ["Adobe After Effects",80,"Titles & motion graphics, with Red Giant Magic Bullet and aescripts plug-ins"],
+    ["OBS Studio",80,"Live streams and Zoom programme recording"],
+    ["CapCut",60,"Quick reels and shorts"],
+    ["DaVinci Resolve",60,"Colour grading"],
+    ["HandBrake · FFmpeg",60,"Encoding and delivery"],
+    ["Maxon Cinema 4D",40,"3D basics"]]},
+  {t:"Graphic Design", k:"Design", sum:"Banners, posters, invitations, thumbnails and Bangla print layout.", items:[
+    ["Adobe Illustrator",95,"Banners, posters, invitations, song books · 300+ AI/EPS files"],
+    ["Adobe Photoshop",80,"Thumbnails, photo editing, compositing · 75+ PSD files"],
+    ["Bangla typography",95,"Bijoy Bayanno, SutonnyMJ and Unicode Bangla layout"],
+    ["Canva",80,"Fast social graphics"]]},
+  {t:"Music Production", k:"Studio", sum:"Recording, arranging, vocal tuning, mixing and mastering.", items:[
+    ["PreSonus Studio One",95,"Main DAW · 330+ song projects"],
+    ["Steinberg Cubase",80,"Recording & arranging (Cubase 5 to 13)"],
+    ["FL Studio",60,"Beat making · 90 projects"],
+    ["Celemony Melodyne · Antares Auto-Tune",80,"Vocal tuning"],
+    ["Waves · iZotope Ozone & Nectar · FabFilter · soothe2",80,"Mixing and mastering"],
+    ["Kontakt · Nexus · Stylus RMX · MODO Bass",80,"Virtual instruments"]]},
+  {t:"Live Sound & Stage", k:"Live", sum:"Sound and multi-camera recording for live shows and events.", items:[
+    ["Live mixing",80,"Monthly music shows and organisational events"],
+    ["Dante · Focusrite RedNet",60,"Networked audio for stage and studio"],
+    ["Multi-camera live recording",80,"Talk shows and concerts"]]},
+  {t:"Web & App", k:"Code", sum:"Websites, a Laravel platform, desktop and Android apps.", items:[
+    ["HTML · CSS · JavaScript",80,"Portfolio, wedding and invitation sites"],
+    ["PHP · Laravel · MySQL",60,"Song-lyrics website with admin panel"],
+    ["Node.js · Electron",60,"Max Mini Studio desktop app"],
+    ["Android · Kotlin",60,"Offline video-editor app"],
+    ["Python",60,"Speech-to-text and automation tools"],
+    ["Git · GitHub Pages",60,"Version control and hosting"]]},
+  {t:"AI Tools", k:"Lab", sum:"AI scripts, voice-over, subtitles and visuals.", items:[
+    ["ChatGPT · Claude · Gemini",95,"Scripts, research, code and content"],
+    ["ElevenLabs · Edge TTS",80,"Bangla & English AI voice-over"],
+    ["Whisper",80,"Speech-to-text and subtitles"],
+    ["Gemini · Grok image & video",80,"AI visuals for films and campaigns"]]},
+  {t:"Office & Communication", k:"Office", sum:"Reports, presentations, PDFs and online meetings.", items:[
+    ["Microsoft Word",95,"Reports, scripts, schedules"],
+    ["Microsoft PowerPoint",80,"Event and programme presentations"],
+    ["Microsoft Excel",60,"Lists, budgets, video databases"],
+    ["PDF editing (Nitro · Foxit)",80,""],
+    ["Zoom · Telegram",80,"Online meetings and programme recording"],
+    ["Microsoft Visio · Project",40,""]]},
+  {t:"Instruments", k:"Music", sum:"Tabla performer and teacher; plays six more instruments.", items:[
+    ["Tabla",95,"Performer and instructor"],
+    ["Harmonium",80,""],
+    ["Keyboard",80,""],
+    ["Flute",60,""],
+    ["Guitar · Ukulele · Mandolin",60,""]]},
+  {t:"Languages & Writing", k:"Words", sum:"Bangla and English, plus drama and documentary scripts.", items:[
+    ["Bangla",95,"Native"],
+    ["English",80,"Reading & writing excellent, speaking good"],
+    ["Script writing",80,"Drama, documentary and voice-over scripts"]]}
+];
+/* ===================================================== */
+(function(){
+  const word = l => l>=95?"Expert":l>=80?"Advanced":l>=60?"Intermediate":"Basic";
+  const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const el = document.getElementById('kit'); if(!el) return;
+  const dot = l => l>=95?"":l>=80?"a":l>=60?"i":"b";
+  el.innerHTML = KIT.map(g => `<div class="kcard rv"><span class="mono">${esc(g.k)}</span><h3>${esc(g.t)}</h3><p class="ksum">${esc(g.sum||"")}</p>` +
+    `<div class="ktop">` + g.items.slice(0,3).map(([n,l]) => `<span title="${word(l)}"><em class="${dot(l)}"></em>${esc(n.split(" · ")[0])}</span>`).join("") + `</div>` +
+    `<details class="more"><summary><span>All ${g.items.length} with levels</span><i aria-hidden="true">+</i></summary><div class="more-in">` +
+    g.items.map(([n,l,note]) => `<div class="lv"><span>${esc(n)}</span><em>${word(l)}</em>${note?`<small>${esc(note)}</small>`:""}<i><b style="--w:${l}%"></b></i></div>`).join("") + `</div></details></div>`).join("");
+})();
 /* ===================================================== */
 
 const $ = s => document.querySelector(s);
@@ -793,7 +983,7 @@ const reel = $('#reel');
 if(!reduce && matchMedia('(pointer:fine)').matches){
   reel.parentElement.addEventListener('mousemove', e=>{
     const r = reel.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-    reel.style.transform=`rotateY(${-14+x*16}deg) rotateX(${6-y*12}deg)`;
+    reel.style.transform=`rotateY(${-18+x*26}deg) rotateX(${8-y*18}deg)`;
   });
   reel.parentElement.addEventListener('mouseleave', ()=> reel.style.transform='');
 }
@@ -825,14 +1015,25 @@ $('#works').innerHTML = WORKS.map((w,i)=>`
     <div class="body"><h3>${w.title}</h3><div class="cl">${w.client}</div><div class="chips">${w.tags.map(t=>`<span class="chip">${t}</span>`).join('')}</div></div>
   </button>`).join('');
 
-const cats = ["All", ...new Set(WORKS.map(w=>w.cat))];
-const fl = $('#filters');
-fl.innerHTML = cats.map((c,i)=>`<button class="${i?'':'on'}" aria-pressed="${!i}" data-f="${c}">${c}</button>`).join('');
-fl.addEventListener('click', e=>{
-  const b = e.target.closest('button'); if(!b) return;
-  fl.querySelectorAll('button').forEach(x=>{ x.classList.toggle('on',x===b); x.setAttribute('aria-pressed',x===b); });
-  document.querySelectorAll('.work').forEach(w=> w.classList.toggle('hide', b.dataset.f!=='All' && w.dataset.cat!==b.dataset.f));
-});
+/* folders: every category is a folder; open one to see its projects, open a project for the full story */
+const FOLDER = {Documentary:"Documentaries", Commercial:"Commercials", Event:"Event Films", Awareness:"Awareness Films", Music:"Music & Tabla", AI:"AI Films", Channel:"YouTube Channels", Web:"Websites", App:"Apps"};
+const cats = [...new Set(WORKS.map(w=>w.cat))];
+$('#folders').innerHTML = cats.map(c=>{
+  const list = WORKS.filter(w=>w.cat===c), w0 = list[0];
+  const sheets = list.slice(0,3).map((w,k)=>`<span class="sheet s${k}">${cover(w)}</span>`).join('');
+  return `<button class="folder" data-f="${c}" aria-label="Open folder ${FOLDER[c]||c}, ${list.length} projects" style="--c1:${w0.g[0]};--c2:${w0.g[1]}">
+    <span class="f3d"><span class="fback"></span>${sheets}<span class="ffront"><span class="ftab"></span></span></span>
+    <span class="fmeta"><b>${FOLDER[c]||c}</b><span class="mono">${list.length} ${list.length>1?'projects':'project'}</span></span>
+  </button>`; }).join('');
+function openFolder(c){
+  document.querySelectorAll('#works .work').forEach(w=> w.classList.toggle('hide', w.dataset.cat!==c));
+  const n = WORKS.filter(w=>w.cat===c).length;
+  $('#fname').textContent = FOLDER[c]||c; $('#fcount').textContent = `Folder · ${n} ${n>1?'projects':'project'}`;
+  $('#folders').hidden = true; $('#fopen').hidden = false;
+  $('#work').scrollIntoView({behavior: reduce?'auto':'smooth'});
+}
+$('#folders').addEventListener('click', e=>{ const f = e.target.closest('.folder'); if(f) openFolder(f.dataset.f); });
+$('#fback').onclick = () => { $('#fopen').hidden = true; $('#folders').hidden = false; };
 
 /* modal */
 const modal = $('#modal');
@@ -864,8 +1065,6 @@ function playReel(){
 $('#showreelBtn').onclick = playReel; $('#reelPlay').onclick = playReel;
 
 /* before/after */
-const cmp = $('#compare');
-cmp.querySelector('input').addEventListener('input', e=> cmp.style.setProperty('--pos', e.target.value+'%'));
 
 /* reveal + counters */
 const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{threshold:.1});
@@ -1108,8 +1307,8 @@ function initTouch(){
   (function tiltLoop(){
     requestAnimationFrame(tiltLoop);
     let ry, rx;
-    if(tilt.live){ ry = -14 + tilt.x*18; rx = 6 - tilt.y*12; }
-    else { const p = Math.min(scrollY/600, 1); ry = -14 + Math.sin(performance.now()/2400)*6 + p*20; rx = 6 - p*10; }
+    if(tilt.live){ ry = -18 + tilt.x*26; rx = 8 - tilt.y*18; }
+    else { const p = Math.min(scrollY/600, 1); ry = -18 + Math.sin(performance.now()/2400)*10 + p*24; rx = 8 + Math.cos(performance.now()/3100)*4 - p*12; }
     reel.style.transform = `rotateY(${ry}deg) rotateX(${rx}deg)`;
   })();
 
@@ -1171,21 +1370,12 @@ document.querySelectorAll('.work.feat').forEach(el => el.classList.add('on'));
   if(reduce) return;
   const para = [...document.querySelectorAll('[data-speed]')];
   const portrait = $('.portrait');
-  const hs = $('#process'), track = $('#htrack'), bars = [...document.querySelectorAll('.panel .bar')];
-  const wide = matchMedia('(min-width:1081px)');
   let ticking = false;
   function frame(){
     ticking = false;
     const y = scrollY, vh = innerHeight;
     para.forEach(el => { const r = el.parentElement.getBoundingClientRect(); const c = r.top + r.height/2 - vh/2; el.style.translate = `0 ${(-c*parseFloat(el.dataset.speed)).toFixed(1)}px`; });
     if(portrait){ const r = portrait.getBoundingClientRect(); const p = Math.min(Math.max(1 - (r.top - vh*.2)/(vh*.8), 0), 1); portrait.style.scale = (.86 + p*.14).toFixed(3); }
-    if(wide.matches){
-      const r = hs.getBoundingClientRect(), total = hs.offsetHeight - vh;
-      const p = Math.min(Math.max(-r.top/total, 0), 1);
-      const dist = track.scrollWidth - innerWidth;
-      track.style.transform = `translateX(${(-p*Math.max(dist,0)).toFixed(1)}px)`;
-      bars.forEach((b,i) => b.style.setProperty('--p', Math.min(Math.max((p*bars.length - i)*100, 0), 100)+'%'));
-    } else { track.style.transform = ''; bars.forEach(b => b.style.setProperty('--p','100%')); }
   }
   const req = () => { if(!ticking){ ticking = true; requestAnimationFrame(frame); } };
   addEventListener('scroll', req, {passive:true}); addEventListener('resize', req); frame();
