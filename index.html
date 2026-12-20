@@ -124,31 +124,34 @@ section{padding:clamp(80px,11vw,130px) 0;position:relative}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:52px}
 .sec-head h2{font-size:clamp(2.4rem,5.4vw,4.4rem);letter-spacing:-.035em;line-height:1;margin-top:14px}
 .sec-head h2 .m{color:var(--muted)}
+.sec-head.sm{margin-bottom:22px;align-items:center}
+.sec-head.sm h2{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.1;margin-top:8px}
+.sec-head.sm p{font-size:14px}
 .sec-head p{color:var(--muted);max-width:44ch}
 
 /* bento */
-.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:18px}
-.cell{border-radius:24px;border:1px solid var(--line);background:var(--panel);padding:26px;position:relative;overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:14px}
+.cell{border-radius:18px;border:1px solid var(--line);background:var(--panel);padding:20px;position:relative;overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
 .cell:hover{border-color:rgba(34,228,255,.35);transform:translateY(-3px)}
 .cell::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(34,228,255,.10),transparent 40%);opacity:0;transition:opacity .3s;pointer-events:none}
 .cell:hover::before{opacity:1}
 .cell .ix{position:absolute;right:24px;top:24px}
-.cell h3{font-size:24px;margin-top:auto;line-height:1.15}
-.cell p{color:var(--muted);font-size:14.5px;margin-top:8px;max-width:340px}
-.cell .ic{font-size:26px;margin-top:14px;color:var(--cy)}
+.cell h3{font-size:18px;margin-top:auto;line-height:1.2}
+.cell p{color:var(--muted);font-size:13px;margin-top:5px;max-width:300px;line-height:1.45}
+.cell .ic{font-size:18px;margin-top:8px;color:var(--cy)}
 .big{grid-column:span 2;grid-row:span 2;background:linear-gradient(150deg,rgba(34,228,255,.12),rgba(139,92,255,.08) 60%,transparent)}
-.big h3{font-size:clamp(28px,3vw,40px)}
+.big h3{font-size:clamp(22px,2.2vw,28px)}
 .wide{grid-column:span 2}
-.ring{position:absolute;right:-80px;top:-60px;width:340px;height:340px;border-radius:50%;border:1px solid rgba(34,228,255,.35);box-shadow:0 0 60px rgba(34,228,255,.2) inset;animation:spin 30s linear infinite}
-.ring::after{content:"";position:absolute;inset:50px;border-radius:50%;border:1px dashed rgba(139,92,255,.5)}
+.ring{position:absolute;right:-60px;top:-50px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(34,228,255,.35);box-shadow:0 0 60px rgba(34,228,255,.2) inset;animation:spin 30s linear infinite}
+.ring::after{content:"";position:absolute;inset:34px;border-radius:50%;border:1px dashed rgba(139,92,255,.5)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.eq{display:flex;gap:5px;align-items:flex-end;height:60px;margin-top:14px}
+.eq{display:flex;gap:4px;align-items:flex-end;height:34px;margin-top:8px}
 .eq span{width:7px;border-radius:3px;background:linear-gradient(var(--mg),var(--vi));animation:eq 1s ease-in-out infinite alternate}
 @keyframes eq{from{transform:scaleY(.3)}}
 .eq span{transform-origin:bottom}
-.code{font-family:"JetBrains Mono";font-size:12px;line-height:1.7;color:var(--muted);margin-top:10px;white-space:pre}
+.code{font-family:"JetBrains Mono";font-size:11px;line-height:1.6;color:var(--muted);margin-top:8px;white-space:pre;overflow:hidden;text-overflow:ellipsis}
 .code .k{color:var(--vi)}.code .s{color:var(--gr)}.code .f{color:var(--cy)}
-.phone{position:absolute;right:22px;top:52px;width:64px;height:112px;border-radius:20px;border:1px solid var(--line2);background:linear-gradient(170deg,rgba(255,61,139,.25),rgba(139,92,255,.15));padding:12px 8px}
+.phone{position:absolute;right:18px;top:40px;width:44px;height:76px;border-radius:20px;border:1px solid var(--line2);background:linear-gradient(170deg,rgba(255,61,139,.25),rgba(139,92,255,.15));padding:12px 8px}
 .phone i{display:block;height:10px;border-radius:4px;background:rgba(255,255,255,.18);margin-bottom:7px}
 
 /* work */
@@ -200,6 +203,16 @@ section{padding:clamp(80px,11vw,130px) 0;position:relative}
 .fmeta{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .fmeta b{font-size:17px;font-weight:600}
 .fbar{display:flex;align-items:center;gap:22px;margin-bottom:30px;flex-wrap:wrap}
+.getapps{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin-top:34px;padding:14px 18px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.getapps[hidden]{display:none}
+.ga{display:flex;align-items:center;gap:10px;padding-left:18px;border-left:1px solid var(--line)}
+.ga b{font-size:14px;font-weight:600}
+.ga span{display:flex;gap:6px}
+.ga a{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:9px;border:1px solid var(--line2);font-size:12.5px;transition:border-color .2s,color .2s}
+.ga a:hover{border-color:var(--cy);color:var(--cy)}
+.ga small{color:var(--muted);font-size:11px}
+@media (max-width:700px){.ga{border-left:0;padding-left:0;flex-wrap:wrap}}
+#modal .m-links{display:flex;gap:10px;flex-wrap:wrap}
 .fbar h3{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.02em;margin-top:4px}
 @media (prefers-reduced-motion:reduce){.f3d,.sheet,.ffront{transition:none}}
 
@@ -267,7 +280,7 @@ dialog::backdrop{background:rgba(2,3,6,.82);backdrop-filter:blur(6px)}
 .kcard .more summary{padding:11px 14px;font-size:13.5px}
 .kcard .more summary i{width:22px;height:22px}
 .kcard .more-in{padding:0 14px 8px}
-.klegend{display:flex;gap:16px;flex-wrap:wrap;margin:-30px 0 26px;color:var(--muted);font-size:13px}
+.klegend{display:flex;gap:16px;flex-wrap:wrap;margin:-8px 0 20px;color:var(--muted);font-size:13px}
 .klegend span{display:inline-flex;align-items:center;gap:6px}
 .klegend em{width:8px;height:8px;border-radius:50%;background:var(--cy)}.klegend em.a{background:var(--vi)}.klegend em.i{background:var(--mg)}.klegend em.b{background:var(--muted)}
 .ktop span em.b{background:var(--muted)}
@@ -603,6 +616,7 @@ header{transition:top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.
       <p>Every film here was <b>shot on a smartphone</b> and finished in Adobe Premiere Pro, After Effects, Photoshop and Illustrator. Open a folder, then a project, to see the full story.</p>
     </div>
     <div class="folders rv" id="folders" role="group" aria-label="Project folders"></div>
+    <div class="getapps rv" id="getapps"></div>
     <div id="fopen" hidden>
       <div class="fbar"><button class="btn b2" id="fback" type="button">← All folders</button><div><span class="mono" id="fcount"></span><h3 id="fname"></h3></div></div>
       <div class="works" id="works"></div>
@@ -686,14 +700,7 @@ header{transition:top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.
       <p>I'm the creator behind <strong>Maxmuler Studio</strong>, a multimedia storyteller working across video, documentary, graphic and motion design, audio and music, web and app development, and AI-driven content.</p>
       <p>Since 2024 I've been the <strong>YouTube Technician at Shushilan</strong>, where I make the organisation's films, social content, publication artwork and event media, and run the sound system at its programmes. Before that I spent two years as a performer and audio-visual editor at <strong>Rupantar</strong>, working on folk "pot shows", theatre and documentaries.</p>
       <p>I'm also a musician. I've taught <strong>tabla</strong> at music academies in Khulna, and I play keyboard, harmonium, flute, guitar, ukulele and mandolin. I write scripts for dramas and documentaries too. I'm completing a <strong>Master's in Management</strong>, which helps me connect creative work to goals: brand, communication and measurable impact.</p>
-      <div class="tline">
-        <div><span class="mono" style="color:var(--cy)">2024 – now</span><span>YouTube Technician · Shushilan (NGO), Khulna</span></div>
-        <div><span class="mono" style="color:var(--cy)">2022 – 2024</span><span>Performer & audio-visual editor · Rupantar (NGO), Khulna</span></div>
-        <div><span class="mono" style="color:var(--cy)">2020</span><span>Awareness campaign performer · Shushilan (NGO)</span></div>
-        <div><span class="mono" style="color:var(--cy)">2016 – 2019</span><span>Computer operator & print design · Nagar Hut Stationery, Fair Travel Ltd.; Supervisor · Piyal Decorator</span></div>
-        <div><span class="mono" style="color:var(--cy)">Ongoing</span><span>Tabla instructor at music academies · freelance video editing · Maxmuler Studio</span></div>
-        <div><span class="mono" style="color:var(--cy)">Education</span><span>Master's in Management (final year) · BBS, Govt. Hazi Muhammad Muhsin College (2022)</span></div>
-      </div>
+      <div class="tline" id="tline"></div>
         </div>
       </details>
     </div>
@@ -703,9 +710,9 @@ header{transition:top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.
 <!-- ============ TOOLKIT (apps & skill levels; EDIT the levels: data-l = 95 Expert, 80 Advanced, 60 Intermediate, 40 Basic) ============ -->
 <section id="toolkit">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div><span class="mono">// 05 · Toolkit</span><h2>The apps I use.<br><span class="m">And how well.</span></h2></div>
-      <p>Every app here is installed and in daily use on my own workstation. The levels come from real project work, not from a tutorial.</p>
+    <div class="sec-head sm rv">
+      <div><span class="mono">// 05 · Toolkit</span><h2>Apps & skill levels</h2></div>
+      <p>Installed and in daily use on my own workstation; levels come from real project work.</p>
     </div>
     <div class="klegend"><span><em></em>Expert</span><span><em class="a"></em>Advanced</span><span><em class="i"></em>Intermediate</span><span><em class="b"></em>Basic</span></div>
     <div class="kit" id="kit"></div>
@@ -724,7 +731,8 @@ header{transition:top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.
     <p>Open to full-time roles in digital content & communication, and to freelance video, design, web and app projects.</p>
     <div class="cta">
       <a class="btn b1" href="mailto:sunamsarker98@gmail.com">✉ sunamsarker98@gmail.com</a>
-      <!-- EDIT: add a CV button when cv.pdf is in the repo: <a class="btn b2" href="cv.pdf" download>Download CV</a> -->
+      <a class="btn b2" href="cv.pdf" download="Maxmuler-Sarker-Sunam-CV.pdf">⬇ Download CV</a>
+      <a class="btn b2" href="cv.html" target="_blank" rel="noopener">View CV</a>
     </div>
     <!-- EDIT: links. Add LinkedIn / Facebook / Behance here when you have the real addresses -->
     <div class="links">
@@ -746,183 +754,16 @@ header{transition:top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.
 <div class="wordmark" id="wordmark" aria-hidden="true">MAXMULER</div>
 <footer><div class="wrap mono"><span>© <span id="yr"></span> Maxmuler Studio</span><span class="tag">VISUAL STORY CRAFTER</span><span>Designed & built by Maxmuler Studio</span></div></footer>
 
+<script src="assets/data.js"></script>
 <script>
-/* =====================================================
-   EDIT YOUR CONTENT HERE
-   video: YouTube link (https://youtu.be/ID or https://www.youtube.com/watch?v=ID)
-          or Google Drive link (https://drive.google.com/file/d/ID/view)
-   img:   thumbnail image path/URL ("" = colour cover)
-   live:  website / app link (for web & app projects)
-   ===================================================== */
-const SHOWREEL = "https://drive.google.com/file/d/1Oyjnrs-V07K1IMRRo0Kh1A4YKnWfFgyp/view"; // your best video link (YouTube or Drive)
-
-const WORKS = [
-  {cat:"Documentary", feat:true, title:"Amar Ganer Tori: The Boat of My Songs", client:"Documentary · 2026",
-   problem:"Tell a music-led human story with the depth of a full documentary.",
-   action:"Story development, interviews, filming, editing, colour grading and sound design. Shot on a smartphone; edited in Premiere Pro, motion graphics in After Effects, artwork in Photoshop and Illustrator.",
-   result:"A full-length documentary film, Amar Ganer Tori.",
-   tags:["Documentary","Shot on phone","Premiere Pro","After Effects","Photoshop","Illustrator"], video:"https://drive.google.com/file/d/1skTG5m-gCPNrnfdAJm9QBYjpaAZQVDI9/view", img:"", live:"", g:["#22e4ff","#8b5cff"]},
-  {cat:"Commercial", title:"Atik Air: Brand Promo", client:"Atik Air · Commercial",
-   problem:"Promote a travel brand with a short video that builds trust and drives enquiries.",
-   action:"Concept, editing, motion graphics, brand titles and music for social media. Shot on a smartphone; edited in Premiere Pro, motion graphics in After Effects, artwork in Photoshop and Illustrator.",
-   result:"A promotional video for Atik Air's online channels.",
-   tags:["Commercial","Shot on phone","Premiere Pro","After Effects","Photoshop","Illustrator"], video:"https://drive.google.com/file/d/1AE8JtzzmFjPkOv5hNSQlbtrJd2MfRp6M/view", img:"", live:"", g:["#22a6ff","#ffb347"]},
-  {cat:"Documentary", title:"Shushilan Day 2025: The Documentary", client:"Shushilan · 2025",
-   problem:"Tell the story of a year of the organisation's work in one film for staff, partners and guests.",
-   action:"Story structure, interviews, field and event footage, editing, colour, music and titles. Shot on a smartphone; edited in Premiere Pro, motion graphics in After Effects, artwork in Photoshop and Illustrator.",
-   result:"A full-length documentary presented on Shushilan Day 2025.",
-   tags:["Documentary","Shot on phone","Premiere Pro","After Effects","Photoshop","Illustrator"], video:"https://drive.google.com/file/d/13R3VUeXOwvFO5LIWo5MYaR9yRnkA3F7m/view", img:"", live:"", g:["#8b5cff","#22e4ff"]},
-  {cat:"Event", title:"Upokulbondhu Day 2026", client:"Shushilan · 2026",
-   problem:"Capture a coastal community day and turn it into a film people want to share.",
-   action:"Event coverage, interviews, editing, motion titles and music. Shot on a smartphone; edited in Premiere Pro, motion graphics in After Effects, artwork in Photoshop and Illustrator.",
-   result:"An event film documenting Upokulbondhu (Friends of the Coast) Day 2026.",
-   tags:["Event film","Shot on phone","Premiere Pro","After Effects","Photoshop","Illustrator"], video:"https://drive.google.com/file/d/1Oyjnrs-V07K1IMRRo0Kh1A4YKnWfFgyp/view", img:"", live:"", g:["#22e4ff","#1a5cff"]},
-  {cat:"Awareness", title:"Sugar, the Silent Killer", client:"Shushilan Head Office · 2026",
-   problem:"Make a health message clear and memorable for a general audience.",
-   action:"Scripting, shooting, editing, graphics and sound design. Shot on a smartphone; edited in Premiere Pro, motion graphics in After Effects, artwork in Photoshop and Illustrator.",
-   result:"A health awareness film produced for the head office programme.",
-   tags:["Awareness","Shot on phone","Premiere Pro","After Effects","Photoshop","Illustrator"], video:"https://drive.google.com/file/d/1ndj6y3CgT4seqwr2tP9ZfJKeIZ3xVEzD/view", img:"", live:"", g:["#ff3d8b","#ffb347"]},
-  {cat:"Awareness", title:"We Don't Eat Sugar", client:"Shushilan Head Office · 2026",
-   problem:"Follow up the sugar awareness message with a positive, relatable story of change.",
-   action:"Scripting, filming staff stories, editing, graphics and music. Shot on a smartphone; edited in Premiere Pro, motion graphics in After Effects, artwork in Photoshop and Illustrator.",
-   result:"A second awareness film for the head office health programme.",
-   tags:["Awareness","Shot on phone","Premiere Pro","After Effects","Photoshop","Illustrator"], video:"https://drive.google.com/file/d/1Nqvs2OZe0VXJo0w-VjtU_L9iIVAJyRBY/view", img:"", live:"", g:["#3dffa8","#22a6ff"]},
-  {cat:"Music", title:"Hridoye Bajao Banshi: Monthly Music Show", client:"Upokulbondhu · Hridoye Bosobas channel",
-   problem:"Run a monthly live music programme that brings artists and audiences together.",
-   action:"Musician on stage and technical lead behind it: sound setup and live mix, multi-camera phone shooting, editing in Premiere Pro and graphics in After Effects and Photoshop.",
-   result:"14+ episodes published, with themed editions such as the Love episode.",
-   tags:["Musician","Technical lead","Live sound","Series"], video:"https://www.youtube.com/watch?v=eFOO0ZZs2bg", img:"", live:"", g:["#ff3d8b","#ffb347"]},
-  {cat:"Documentary", title:"The Footprints on the Path", client:"Upokulbondhu · Documentary",
-   problem:"Honour the work of the Upokulbondhu (Friends of the Coast) movement in a single film.",
-   action:"Interviews, field footage, editing, colour and music.",
-   result:"A documentary about Upokulbondhu published on the organisation's channel.",
-   tags:["Documentary","Coastal","Storytelling"], video:"https://www.youtube.com/watch?v=ccDCOZyuITw", img:"", live:"", g:["#22a6ff","#3dffa8"]},
-  {cat:"Awareness", title:"Chashir Ghame: Farming Photo-Drama", client:"Shushilan · Agriculture",
-   problem:"Explain good farming practice to rural audiences in a way that feels like a story, not a lecture.",
-   action:"Photo-drama concept, shooting, voice, sequencing and sound in Premiere Pro.",
-   result:"An agricultural photo-drama for farmer outreach.",
-   tags:["Photo-drama","Agriculture","Behaviour change"], video:"https://www.youtube.com/watch?v=93tjhcdv_VA", img:"", live:"", g:["#3dffa8","#ffb347"]},
-  {cat:"Event", title:"Gaaner Tori: Talk Show", client:"Hridoye Bosobas channel · Series",
-   problem:"Create a music talk show that goes behind the songs and the artists.",
-   action:"Studio setup, sound, multi-camera recording and editing.",
-   result:"A multi-episode talk show series on the organisation's channel.",
-   tags:["Talk show","Music","Studio"], video:"https://www.youtube.com/watch?v=ESFqFcBi2S0", img:"", live:"", g:["#ffb347","#8b5cff"]},
-  {cat:"Music", title:"Prane Prane Mil Kore Dao", client:"Music video · 2026",
-   problem:"Bring a song of unity to the screen with visuals that match its emotion.",
-   action:"Music video editing, rhythm cutting, colour and audio mix. Shot on a smartphone; edited in Premiere Pro, motion graphics in After Effects, artwork in Photoshop and Illustrator.",
-   result:"A music video combining song, performance and organisational footage.",
-   tags:["Music video","Shot on phone","Premiere Pro","After Effects","Photoshop","Illustrator"], video:"https://drive.google.com/file/d/1NXPXghSPPda6GNxPGi1EgRUQnwPHrcHS/view", img:"", live:"", g:["#ff3d8b","#8b5cff"]},
-  {cat:"AI", title:"AI Film for Shushilan Day 2026", client:"Shushilan · 2026",
-   problem:"Create a fresh, eye-catching film for the day on a tight timeline.",
-   action:"AI-generated visuals and voice, combined and finished in Premiere Pro. Shot on a smartphone; edited in Premiere Pro, motion graphics in After Effects, artwork in Photoshop and Illustrator.",
-   result:"An AI-assisted video produced for Shushilan Day 2026.",
-   tags:["AI video","Shot on phone","Premiere Pro","After Effects","Photoshop","Illustrator"], video:"https://drive.google.com/file/d/1wgUBOdcR9mDoo9hO4o3mKwjb3uAwACtD/view", img:"", live:"", g:["#8b5cff","#3dffa8"]},
-  {cat:"Event", title:"Pohela Boishakh 1433", client:"Shushilan Head Office · 2026",
-   problem:"Share the colour and energy of the Bengali New Year celebration.",
-   action:"Multi-moment coverage and a short, fast-paced edit with music. Shot on a smartphone; edited in Premiere Pro, motion graphics in After Effects, artwork in Photoshop and Illustrator.",
-   result:"A short celebration film of Pohela Boishakh 1433 at the head office.",
-   tags:["Culture","Shot on phone","Premiere Pro","After Effects","Photoshop","Illustrator"], video:"https://drive.google.com/file/d/1xSvRlwCyj8XNcH9ip99C354OX-SwIXnH/view", img:"", live:"", g:["#ffb347","#ff3d8b"]},
-  {cat:"Channel", title:"Kenobaz: The Why Channel", client:"YouTube channel · Creator",
-   problem:"Turn everyday \"why?\" questions into short, fun videos people want to watch and share.",
-   action:"Channel concept, research, scripting, voice, editing, motion graphics and thumbnails, made with Premiere Pro, After Effects, Photoshop and Illustrator.",
-   result:"A growing Bangla explainer channel that makes curiosity entertaining.",
-   tags:["YouTube","Explainer","Scripting","Thumbnails"], video:"", img:"https://yt3.googleusercontent.com/HMtdw-EBp3qzAOI9uq40cBlQZPpiHXlOBzVvzgAjpe9aT4CWqgmbMOwyyj08ZidZog96TFbJMA=s900-c-k-c0x00ffffff-no-rj", live:"https://www.youtube.com/@Kenobaz", g:["#ffb347","#ff3d8b"]},
-  {cat:"Music", title:"Max Muler: Tabla & Music", client:"YouTube channel · Musician",
-   problem:"Share live tabla performance and rhythm with a wider audience.",
-   action:"Performance, audio recording and mixing, video editing and channel branding.",
-   result:"A music channel featuring professional tabla playing.",
-   tags:["Tabla","Live music","Audio mix","YouTube"], video:"", img:"https://yt3.googleusercontent.com/r9bvJK93DAJhB_mecL_52HBJGZfvlGvJ924hyJwwdainHhBP6DgaSN4DibpGWYs1rQ443dNBB8k=s900-c-k-c0x00ffffff-no-rj", live:"https://www.youtube.com/@MaxmulerS", g:["#8b5cff","#ff3d8b"]},
-  {cat:"Music", title:"Learn Tabla the Easy Way", client:"YouTube lesson series · 8 episodes",
-   problem:"Make tabla easy to learn at home for complete beginners.",
-   action:"Teaching, performance, multi-angle phone filming, audio recording, editing and on-screen titles in Premiere Pro, with thumbnails in Photoshop.",
-   result:"An 8-part step-by-step tabla course, from the basics to taal Kaharba.",
-   tags:["Tabla","Education","Series","Shot on phone"], video:"https://www.youtube.com/watch?v=uxjHVQGtkUY&list=PLT57sinu3tsA4PXfIUWUX2L11v5XqaenV", img:"", live:"https://www.youtube.com/playlist?list=PLT57sinu3tsA4PXfIUWUX2L11v5XqaenV", g:["#ffb347","#8b5cff"]},
-  {cat:"Channel", title:"Hridoy Bhumir Gaan", client:"YouTube music channel · Songs of the Heartland",
-   problem:"Give a group of dedicated artists a home online for songs of life, people and the world.",
-   action:"Music production, tabla and percussion, audio mixing, video shooting on phone and editing in Premiere Pro, with channel art in Photoshop and Illustrator.",
-   result:"A music channel sharing folk and life-affirming songs with a growing audience.",
-   tags:["Music","Folk","Audio mix","YouTube"], video:"", img:"https://yt3.googleusercontent.com/7dxU6o0uZYaqD__3pCXrFx_Moxtoav47Z43y5gJkyfzk7ALvv5QrrmiTYdViOoMjdPU5Zqfw=s900-c-k-c0x00ffffff-no-rj", live:"https://www.youtube.com/@hridoybhumirgaan", g:["#3dffa8","#ffb347"]},
-  {cat:"Web", title:"Maxmuler Studio Portfolio", client:"Personal project · 2026",
-   problem:"Build a portfolio that feels as creative as the work it shows.",
-   action:"Design and front-end development: interactive starfield, 3D, sound, touch and tilt effects.",
-   result:"This website: fast, responsive and hosted on GitHub Pages.",
-   tags:["HTML/CSS/JS","Interaction","GitHub Pages"], video:"", img:"", live:"https://github.com/Maxxmuler/maxmuler-studio", g:["#22e4ff","#8b5cff"]},
-  {cat:"App", title:"Max Mini Studio", client:"Desktop & Android app · 2026",
-   problem:"Record and stream programmes with a simple studio tool that works on both PC and phone.",
-   action:"Designed and built an OBS-style recording and streaming app with Electron and Node.js for Windows, plus an Android APK, with its own virtual camera and Maxmuler branding.",
-   result:"A working studio app (version 2.3) installed and used for live programme recording.",
-   tags:["Electron","Node.js","Android","Streaming"], video:"", img:"", live:"", g:["#22e4ff","#3dffa8"]},
-  {cat:"App", title:"Offline Video Editor for Android", client:"Shushilan · App",
-   problem:"Give field staff a free video editor that works on low-cost phones without internet.",
-   action:"Built an Android app in Kotlin with timeline editing, smart tools and on-device English speech-to-subtitle using a bundled Vosk model, so no data leaves the phone.",
-   result:"A free, fully offline editor with installation and device-compatibility guides.",
-   tags:["Android","Kotlin","Offline AI","Subtitles"], video:"", img:"", live:"", g:["#8b5cff","#22a6ff"]},
-  {cat:"Web", title:"Lyricist: Song-Lyrics Platform", client:"Web platform · 2026",
-   problem:"Give lyricists and singers one place to publish songs, recordings and competitions in Bangla and English.",
-   action:"Built a full Laravel 12 and MySQL platform: song and audio library, recordings, search, competitions, visitor analytics, SEO and a secure admin panel, packaged for cPanel hosting.",
-   result:"A complete, deployable lyrics website with its own admin dashboard.",
-   tags:["Laravel","PHP","MySQL","Bilingual"], video:"", img:"", live:"", g:["#ffb347","#22e4ff"]},
-];
-const SKILLS = ["Smartphone Filmmaking","Video Editing","Documentary","Graphic Design","Motion Graphics","Audio & Music","Mixing & Mastering","Tabla","Live Sound","Script Writing","Web Development","App Development","AI Creative","AI Voice-over","Digital Campaigns","YouTube Content","Events & Culture"];
-
-/* TOOLKIT: [app, level 40-95, note] — level words: 95 Expert · 80 Advanced · 60 Intermediate · 40 Basic */
-const KIT = [
-  {t:"Video & Motion", k:"Film", sum:"Documentaries, event films and reels, shot on a phone and finished in Premiere Pro.", items:[
-    ["Adobe Premiere Pro",95,"Main editor · 190+ project files, every film on this site"],
-    ["Smartphone cinematography",95,"All films shot on a phone"],
-    ["Adobe After Effects",80,"Titles & motion graphics, with Red Giant Magic Bullet and aescripts plug-ins"],
-    ["OBS Studio",80,"Live streams and Zoom programme recording"],
-    ["CapCut",60,"Quick reels and shorts"],
-    ["DaVinci Resolve",60,"Colour grading"],
-    ["HandBrake · FFmpeg",60,"Encoding and delivery"],
-    ["Maxon Cinema 4D",40,"3D basics"]]},
-  {t:"Graphic Design", k:"Design", sum:"Banners, posters, invitations, thumbnails and Bangla print layout.", items:[
-    ["Adobe Illustrator",95,"Banners, posters, invitations, song books · 300+ AI/EPS files"],
-    ["Adobe Photoshop",80,"Thumbnails, photo editing, compositing · 75+ PSD files"],
-    ["Bangla typography",95,"Bijoy Bayanno, SutonnyMJ and Unicode Bangla layout"],
-    ["Canva",80,"Fast social graphics"]]},
-  {t:"Music Production", k:"Studio", sum:"Recording, arranging, vocal tuning, mixing and mastering.", items:[
-    ["PreSonus Studio One",95,"Main DAW · 330+ song projects"],
-    ["Steinberg Cubase",80,"Recording & arranging (Cubase 5 to 13)"],
-    ["FL Studio",60,"Beat making · 90 projects"],
-    ["Celemony Melodyne · Antares Auto-Tune",80,"Vocal tuning"],
-    ["Waves · iZotope Ozone & Nectar · FabFilter · soothe2",80,"Mixing and mastering"],
-    ["Kontakt · Nexus · Stylus RMX · MODO Bass",80,"Virtual instruments"]]},
-  {t:"Live Sound & Stage", k:"Live", sum:"Sound and multi-camera recording for live shows and events.", items:[
-    ["Live mixing",80,"Monthly music shows and organisational events"],
-    ["Dante · Focusrite RedNet",60,"Networked audio for stage and studio"],
-    ["Multi-camera live recording",80,"Talk shows and concerts"]]},
-  {t:"Web & App", k:"Code", sum:"Websites, a Laravel platform, desktop and Android apps.", items:[
-    ["HTML · CSS · JavaScript",80,"Portfolio, wedding and invitation sites"],
-    ["PHP · Laravel · MySQL",60,"Song-lyrics website with admin panel"],
-    ["Node.js · Electron",60,"Max Mini Studio desktop app"],
-    ["Android · Kotlin",60,"Offline video-editor app"],
-    ["Python",60,"Speech-to-text and automation tools"],
-    ["Git · GitHub Pages",60,"Version control and hosting"]]},
-  {t:"AI Tools", k:"Lab", sum:"AI scripts, voice-over, subtitles and visuals.", items:[
-    ["ChatGPT · Claude · Gemini",95,"Scripts, research, code and content"],
-    ["ElevenLabs · Edge TTS",80,"Bangla & English AI voice-over"],
-    ["Whisper",80,"Speech-to-text and subtitles"],
-    ["Gemini · Grok image & video",80,"AI visuals for films and campaigns"]]},
-  {t:"Office & Communication", k:"Office", sum:"Reports, presentations, PDFs and online meetings.", items:[
-    ["Microsoft Word",95,"Reports, scripts, schedules"],
-    ["Microsoft PowerPoint",80,"Event and programme presentations"],
-    ["Microsoft Excel",60,"Lists, budgets, video databases"],
-    ["PDF editing (Nitro · Foxit)",80,""],
-    ["Zoom · Telegram",80,"Online meetings and programme recording"],
-    ["Microsoft Visio · Project",40,""]]},
-  {t:"Instruments", k:"Music", sum:"Tabla performer and teacher; plays six more instruments.", items:[
-    ["Tabla",95,"Performer and instructor"],
-    ["Harmonium",80,""],
-    ["Keyboard",80,""],
-    ["Flute",60,""],
-    ["Guitar · Ukulele · Mandolin",60,""]]},
-  {t:"Languages & Writing", k:"Words", sum:"Bangla and English, plus drama and documentary scripts.", items:[
-    ["Bangla",95,"Native"],
-    ["English",80,"Reading & writing excellent, speaking good"],
-    ["Script writing",80,"Drama, documentary and voice-over scripts"]]}
-];
-/* ===================================================== */
+/* About timeline, from PROFILE in assets/data.js */
+(function(){
+  const el = document.getElementById('tline'); if(!el || typeof PROFILE==='undefined') return;
+  const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const row = (a,b) => `<div><span class="mono" style="color:var(--cy)">${esc(a)}</span><span>${esc(b)}</span></div>`;
+  el.innerHTML = PROFILE.experience.map(x => row(x.when, `${x.role} · ${x.org}`)).join('') +
+    row('Education', PROFILE.education.slice(0,2).map(e => `${e.what}${e.where?', '+e.where:''}`).join(' · '));
+})();
 (function(){
   const word = l => l>=95?"Expert":l>=80?"Advanced":l>=60?"Intermediate":"Basic";
   const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1034,6 +875,11 @@ function openFolder(c){
 }
 $('#folders').addEventListener('click', e=>{ const f = e.target.closest('.folder'); if(f) openFolder(f.dataset.f); });
 $('#fback').onclick = () => { $('#fopen').hidden = true; $('#folders').hidden = false; };
+/* "Get my apps" bar, from WORKS entries that have downloads */
+{ const apps = WORKS.filter(w => w.downloads && w.downloads.length);
+  if(apps.length) $('#getapps').innerHTML = `<span class="mono">Get my apps</span>` + apps.map(w => `<div class="ga"><b>${w.title}</b><span>${
+    w.downloads.map(d => `<a href="${d.url}" rel="noopener" title="${w.title} · ${d.label} · ${d.note||''}">⬇ ${d.label}<small>${(d.note||'').split('·').pop().trim()}</small></a>`).join('')}</span></div>`).join('');
+  else $('#getapps').remove(); }
 
 /* modal */
 const modal = $('#modal');
@@ -1044,7 +890,8 @@ function openWork(i){
   $('#mKind').textContent = '// ' + w.cat;
   $('#mTitle').textContent = w.title; $('#mClient').textContent = w.client;
   $('#mProblem').textContent = w.problem; $('#mAction').textContent = w.action; $('#mResult').textContent = w.result;
-  $('#mLinks').innerHTML = w.live ? `<a class="btn b1" href="${w.live}" target="_blank" rel="noopener">${w.live.includes('youtube.com/@')?'Open channel ↗':w.live.includes('playlist')?'Open playlist ↗':'Visit live ↗'}</a>` : '';
+  $('#mLinks').innerHTML = (w.live ? `<a class="btn b1" href="${w.live}" target="_blank" rel="noopener">${w.live.includes('youtube.com/@')?'Open channel ↗':w.live.includes('playlist')?'Open playlist ↗':'Visit live ↗'}</a>` : '') +
+    (w.downloads||[]).map(d => `<a class="btn ${w.live?'b2':'b1'}" href="${d.url}" rel="noopener">⬇ ${d.label}<small style="opacity:.7;font-weight:400">&nbsp;${d.note||''}</small></a>`).join('');
   modal.showModal();
 }
 $('#works').addEventListener('click', e=>{ const c = e.target.closest('.work'); if(c) openWork(c.dataset.i); });
