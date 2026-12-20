@@ -290,6 +290,20 @@ dialog::backdrop{background:rgba(2,3,6,.82);backdrop-filter:blur(6px)}
 .lv i{grid-column:1/-1;height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}
 .lv i b{display:block;height:100%;width:var(--w);border-radius:4px;background:linear-gradient(90deg,var(--cy),var(--vi))}
 .kit-note{color:var(--muted);font-size:13px;margin-top:22px}
+#kit.kit{display:block;border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden}
+.krow{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;padding:13px 22px;border-top:1px solid var(--line)}
+.krow:first-child{border-top:0}
+.krow:hover{background:rgba(255,255,255,.02)}
+.khead{display:flex;flex-direction:column;gap:1px}
+.khead .mono{font-size:10px;opacity:.7}
+.khead b{font-family:Sora,Inter,sans-serif;font-size:15px;font-weight:600}
+.kchips{display:flex;flex-wrap:wrap;gap:6px}
+.kchips span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;font-size:12.5px;border:1px solid var(--line2);background:rgba(255,255,255,.02);cursor:default}
+.kchips em{width:7px;height:7px;border-radius:50%;background:var(--cy);flex:none}
+.kchips span:not(.a):not(.i):not(.b){border-color:color-mix(in srgb,var(--cy) 45%,transparent);background:color-mix(in srgb,var(--cy) 8%,transparent)}
+.kchips .a em{background:var(--vi)}.kchips .i em{background:var(--mg)}.kchips .b em{background:var(--muted)}
+.kchips .i,.kchips .b{color:var(--muted)}
+@media (max-width:700px){.krow{grid-template-columns:1fr;gap:8px;padding:12px 16px}.khead{flex-direction:row;align-items:baseline;gap:8px}}
 @media (max-width:1000px){.kit{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.kit{grid-template-columns:1fr}}
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -769,10 +783,10 @@ header{transition:top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.
   const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const el = document.getElementById('kit'); if(!el) return;
   const dot = l => l>=95?"":l>=80?"a":l>=60?"i":"b";
-  el.innerHTML = KIT.map(g => `<div class="kcard rv"><span class="mono">${esc(g.k)}</span><h3>${esc(g.t)}</h3><p class="ksum">${esc(g.sum||"")}</p>` +
-    `<div class="ktop">` + g.items.slice(0,3).map(([n,l]) => `<span title="${word(l)}"><em class="${dot(l)}"></em>${esc(n.split(" · ")[0])}</span>`).join("") + `</div>` +
-    `<details class="more"><summary><span>All ${g.items.length} with levels</span><i aria-hidden="true">+</i></summary><div class="more-in">` +
-    g.items.map(([n,l,note]) => `<div class="lv"><span>${esc(n)}</span><em>${word(l)}</em>${note?`<small>${esc(note)}</small>`:""}<i><b style="--w:${l}%"></b></i></div>`).join("") + `</div></details></div>`).join("");
+  /* one row per group; every app as a chip, sorted Expert → Basic */
+  el.innerHTML = KIT.map(g => `<div class="krow rv"><div class="khead"><span class="mono">${esc(g.k)}</span><b>${esc(g.t)}</b></div><div class="kchips">` +
+    [...g.items].sort((a,b) => b[1]-a[1]).map(([n,l,note]) => `<span class="${dot(l)}" title="${word(l)}${note?' · '+esc(note):''}"><em></em>${esc(n)}</span>`).join("") +
+    `</div></div>`).join("");
 })();
 /* ===================================================== */
 
