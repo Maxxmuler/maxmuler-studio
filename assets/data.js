@@ -12,6 +12,7 @@ const PROFILE = {
   email: "sunamsarker98@gmail.com",
   website: "maxxmuler.github.io/maxmuler-studio",
   github: "github.com/Maxxmuler",
+  facebook: "facebook.com/share/1KLMLvj8Pr",
   summary: "Multimedia producer and Online Editing and Digital Music Supervisor at Shushilan, an NGO in Khulna. I make documentaries, event and awareness films, graphic design, music and live sound, plus websites and apps built with AI. My films are shot on a smartphone and finished in Adobe Premiere Pro, After Effects, Photoshop and Illustrator. I'm also a tabla performer and teacher, and I'm completing a Master's in Management.",
   // newest first; "cv:false" hides a line from the CV
   experience: [
