@@ -290,20 +290,26 @@ dialog::backdrop{background:rgba(2,3,6,.82);backdrop-filter:blur(6px)}
 .lv i{grid-column:1/-1;height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}
 .lv i b{display:block;height:100%;width:var(--w);border-radius:4px;background:linear-gradient(90deg,var(--cy),var(--vi))}
 .kit-note{color:var(--muted);font-size:13px;margin-top:22px}
-#kit.kit{display:block;border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden}
-.krow{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;padding:13px 22px;border-top:1px solid var(--line)}
-.krow:first-child{border-top:0}
-.krow:hover{background:rgba(255,255,255,.02)}
-.khead{display:flex;flex-direction:column;gap:1px}
-.khead .mono{font-size:10px;opacity:.7}
-.khead b{font-family:Sora,Inter,sans-serif;font-size:15px;font-weight:600}
+#kit.kit{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:start}
+.kbox{position:relative;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel);cursor:pointer;display:flex;flex-direction:column;gap:2px;transition:border-color .25s,background .25s;outline:none}
+.kbox .mono{font-size:10px;opacity:.7}
+.kbox b{font-family:Sora,Inter,sans-serif;font-size:14.5px;font-weight:600;line-height:1.25}
+.kbox small{color:var(--muted);font-size:11.5px}
+.kbox>i{position:absolute;right:12px;top:12px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;color:var(--cy);border:1px solid var(--line2);transition:transform .25s}
+.kbox:hover,.kbox:focus-visible,.kbox.open{border-color:color-mix(in srgb,var(--cy) 45%,transparent);background:color-mix(in srgb,var(--cy) 5%,var(--panel))}
+.kbox:hover>i,.kbox.open>i{transform:rotate(45deg)}
+.kpop{position:absolute;left:-1px;top:calc(100% + 8px);z-index:20;width:max(100%,330px);padding:12px;border-radius:14px;border:1px solid var(--line2);background:#0c0d18;box-shadow:0 18px 50px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s;cursor:default}
+.kbox:nth-child(5n) .kpop,.kbox:nth-child(5n-1) .kpop{left:auto;right:-1px}
+.kbox.open .kpop,.kbox:focus-within .kpop{opacity:1;visibility:visible;transform:none}
+@media (hover:hover){.kbox:hover .kpop{opacity:1;visibility:visible;transform:none}}
 .kchips{display:flex;flex-wrap:wrap;gap:6px}
 .kchips span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;font-size:12.5px;border:1px solid var(--line2);background:rgba(255,255,255,.02);cursor:default}
 .kchips em{width:7px;height:7px;border-radius:50%;background:var(--cy);flex:none}
 .kchips span:not(.a):not(.i):not(.b){border-color:color-mix(in srgb,var(--cy) 45%,transparent);background:color-mix(in srgb,var(--cy) 8%,transparent)}
 .kchips .a em{background:var(--vi)}.kchips .i em{background:var(--mg)}.kchips .b em{background:var(--muted)}
 .kchips .i,.kchips .b{color:var(--muted)}
-@media (max-width:700px){.krow{grid-template-columns:1fr;gap:8px;padding:12px 16px}.khead{flex-direction:row;align-items:baseline;gap:8px}}
+@media (max-width:1000px){#kit.kit{grid-template-columns:repeat(3,1fr)}.kbox:nth-child(n) .kpop{left:-1px;right:auto}.kbox:nth-child(3n) .kpop{left:auto;right:-1px}}
+@media (max-width:640px){#kit.kit{grid-template-columns:1fr 1fr}.kbox:nth-child(n) .kpop{left:-1px;right:auto;width:calc(200% + 12px)}.kbox:nth-child(2n) .kpop{left:auto;right:-1px}}
 @media (max-width:1000px){.kit{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.kit{grid-template-columns:1fr}}
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -783,10 +789,18 @@ header{transition:top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.
   const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const el = document.getElementById('kit'); if(!el) return;
   const dot = l => l>=95?"":l>=80?"a":l>=60?"i":"b";
-  /* one row per group; every app as a chip, sorted Expert → Basic */
-  el.innerHTML = KIT.map(g => `<div class="krow rv"><div class="khead"><span class="mono">${esc(g.k)}</span><b>${esc(g.t)}</b></div><div class="kchips">` +
+  /* small boxes: name only; hover (mouse) or click/tap opens the apps */
+  el.innerHTML = KIT.map(g => `<div class="kbox" tabindex="0" role="button" aria-expanded="false"><span class="mono">${esc(g.k)}</span><b>${esc(g.t)}</b><small>${g.items.length} apps</small><i aria-hidden="true">+</i>` +
+    `<div class="kpop"><div class="kchips">` +
     [...g.items].sort((a,b) => b[1]-a[1]).map(([n,l,note]) => `<span class="${dot(l)}" title="${word(l)}${note?' · '+esc(note):''}"><em></em>${esc(n)}</span>`).join("") +
-    `</div></div>`).join("");
+    `</div></div></div>`).join("");
+  const boxes = [...el.querySelectorAll('.kbox')];
+  const setOpen = (b, on) => { b.classList.toggle('open', on); b.setAttribute('aria-expanded', on); };
+  boxes.forEach(b => {
+    b.addEventListener('click', e => { if(e.target.closest('.kpop')) return; const on = !b.classList.contains('open'); boxes.forEach(x => setOpen(x, false)); setOpen(b, on); });
+    b.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); b.click(); } if(e.key === 'Escape') setOpen(b, false); });
+  });
+  document.addEventListener('click', e => { if(!e.target.closest('.kbox')) boxes.forEach(x => setOpen(x, false)); });
 })();
 /* ===================================================== */
 
