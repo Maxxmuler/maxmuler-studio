@@ -12,10 +12,10 @@ const PROFILE = {
   email: "sunamsarker98@gmail.com",
   website: "maxxmuler.github.io/maxmuler-studio",
   github: "github.com/Maxxmuler",
-  summary: "Multimedia producer and YouTube Technician at Shushilan, an NGO in Khulna. I make documentaries, event and awareness films, graphic design, music and live sound, plus websites and apps built with AI. My films are shot on a smartphone and finished in Adobe Premiere Pro, After Effects, Photoshop and Illustrator. I'm also a tabla performer and teacher, and I'm completing a Master's in Management.",
+  summary: "Multimedia producer and Online Editing and Digital Music Supervisor at Shushilan, an NGO in Khulna. I make documentaries, event and awareness films, graphic design, music and live sound, plus websites and apps built with AI. My films are shot on a smartphone and finished in Adobe Premiere Pro, After Effects, Photoshop and Illustrator. I'm also a tabla performer and teacher, and I'm completing a Master's in Management.",
   // newest first; "cv:false" hides a line from the CV
   experience: [
-    {when:"2024 – now", role:"YouTube Technician", org:"Shushilan (NGO), Khulna",
+    {when:"2024 – now", role:"Online Editing and Digital Music Supervisor", org:"Shushilan (NGO), Khulna",
      points:["Produce the organisation's documentaries, event, awareness and AI films","Create social media content, publication illustrations and event graphics","Run sound systems and technical support at programmes and field campaigns"]},
     {when:"2022 – 2024", role:"Performer & Audio-Visual Editor", org:"Rupantar (NGO), Khulna",
      points:["Performed in folk pot shows and theatre productions","Edited audio-visual content and documentaries; handled reporting and technical issues"]},
