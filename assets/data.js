@@ -10,6 +10,8 @@ const PROFILE = {
   title: "Multimedia Producer · Video, Design, Music, Web & AI",
   location: "Khulna, Bangladesh",
   email: "sunamsarker98@gmail.com",
+  phone: "+880 1984-469770",
+  whatsapp: "wa.me/8801984469770",
   website: "maxxmuler.github.io/maxmuler-studio",
   github: "github.com/Maxxmuler",
   facebook: "facebook.com/share/1KLMLvj8Pr",

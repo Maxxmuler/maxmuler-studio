@@ -85,7 +85,7 @@
   const channels = WORKS.filter(w => /youtube\.com\/@/.test(w.live||'')).map(w => ({name:w.title.split(':')[0], url:w.live.replace(/^https?:\/\/(www\.)?/,'')}));
 
   const header = `<header><div><h1>${esc(P.name)}</h1><div class="t">${esc(P.title)}</div></div>
-    <div class="c"><b>${esc(P.email)}</b><br>${esc(P.location)}<br>${esc(P.website)}<br>${esc(P.github)}</div></header>`;
+    <div class="c"><b>${esc(P.email)}</b><br>${P.phone?esc(P.phone)+'<br>':''}${esc(P.location)}<br>${esc(P.website)}<br>${esc(P.github)}</div></header>`;
 
   const skills = KIT.map(g => {
     const items = g.items.filter(([, l]) => l >= 60);
@@ -98,6 +98,7 @@
     <section><h2>Online</h2>
       <div class="lk"><b>Portfolio</b><small>${esc(P.website)}</small></div>
       <div class="lk"><b>GitHub</b><small>${esc(P.github)}</small></div>
+      ${P.whatsapp?`<div class="lk"><b>WhatsApp</b><small>${esc(P.whatsapp)}</small></div>`:""}
       ${P.facebook?`<div class="lk"><b>Facebook</b><small>${esc(P.facebook)}</small></div>`:""}
       ${channels.map(c => `<div class="lk"><b>${esc(c.name)}</b><small>${esc(c.url)}</small></div>`).join('')}
     </section></aside>`;
