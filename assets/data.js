@@ -142,7 +142,7 @@ const WORKS = [
    action:"Designed and built an OBS-style recording and streaming app with Electron and Node.js for Windows, plus an Android APK, with its own virtual camera and Maxmuler branding.",
    result:"A working studio app (version 2.3) installed and used for live programme recording.",
    tags:["Electron","Node.js","Android","Streaming"], video:"", img:"", live:"",
-   downloads:[{label:"Windows", note:"v2.3.1 · 159 MB", url:"https://github.com/Maxxmuler/maxmuler-studio/releases/download/apps-v1/Max-Mini-Studio-Setup-2.3.1.exe"},{label:"Android", note:"v2.3.1 · 11 MB", url:"https://github.com/Maxxmuler/maxmuler-studio/releases/download/apps-v1/Max-Mini-Studio-2.3.1.apk"}], g:["#22e4ff","#3dffa8"]},
+   downloads:[{label:"Windows", note:"v2.3.1 · 159 MB", url:"https://github.com/Maxxmuler/maxmuler-studio/releases/download/apps-v1/Max-Mini-Studio-Setup-2.3.1.exe"},{label:"Android", note:"11 MB", url:"https://github.com/Maxxmuler/maxmuler-studio/releases/download/apps-v1/Max-Mini-Studio-Android.apk"}], g:["#22e4ff","#3dffa8"]},
   {cat:"App", title:"Offline Video Editor for Android", client:"Shushilan · App",
    problem:"Give field staff a free video editor that works on low-cost phones without internet.",
    action:"Built an Android app in Kotlin with timeline editing, smart tools and on-device English speech-to-subtitle using a bundled Vosk model, so no data leaves the phone.",
